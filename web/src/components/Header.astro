@@ -8,7 +8,7 @@ const navLinks = [
   { href: '/herramientas/', label: 'Herramientas' },
   { href: '/blog/', label: 'Blog' },
   { href: '/productos/', label: 'Productos' },
-  { href: '/sobre/', label: 'Sobre' },
+  { href: '/sobre-hj6abc/', label: 'Sobre' },
 ]
 
 const pathname = Astro.url.pathname
@@ -111,9 +111,10 @@ const pathname = Astro.url.pathname
     </nav>
 
     <!-- Controles derechos -->
-    <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
+    <div class="header-actions" style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
       <ThemeSwitcher />
       <a
+        class="header-cta"
         href="/recursos-gratis/"
         style="
           font-family: var(--font-mono);
@@ -138,7 +139,23 @@ const pathname = Astro.url.pathname
 
 <!-- Menú móvil — se muestra debajo del header en pantallas pequeñas -->
 <details id="mobile-menu" style="display: none;">
-  <summary style="display: none;">Menú</summary>
+  <summary
+    style="
+      background: var(--nav-bg);
+      color: var(--nav-fg);
+      cursor: pointer;
+      list-style: none;
+      padding: 0.65rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    "
+  >
+    <span aria-hidden="true">☰</span> Menú
+  </summary>
   <nav
     style="
       background: var(--nav-bg);
@@ -185,8 +202,27 @@ const pathname = Astro.url.pathname
     nav[aria-label="Navegación principal"] {
       display: none !important;
     }
+    header > div {
+      gap: 0.75rem !important;
+      padding-inline: 1rem !important;
+    }
+    .header-actions {
+      gap: 0.4rem !important;
+    }
+    .header-cta {
+      display: none !important;
+    }
     #mobile-menu {
       display: block !important;
+    }
+    #mobile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    header a[aria-label] span:last-child {
+      display: none;
     }
   }
 </style>

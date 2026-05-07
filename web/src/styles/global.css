@@ -105,6 +105,7 @@ html {
 }
 
 body {
+  margin: 0;
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
@@ -113,6 +114,15 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+input, select, textarea, button {
+  max-width: 100%;
 }
 
 /* ============================================================
@@ -163,6 +173,8 @@ code:not(pre > code) {
   padding: 0.15em 0.4em;
   border-radius: 3px;
   color: var(--fg);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 pre {
@@ -195,10 +207,35 @@ hr {
    ============================================================ */
 table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   font-size: var(--text-sm);
   font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  thead,
+  tbody,
+  tr {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  th,
+  td {
+    white-space: nowrap;
+  }
 }
 
 thead tr {

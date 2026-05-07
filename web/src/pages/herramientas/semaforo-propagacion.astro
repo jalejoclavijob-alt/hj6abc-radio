@@ -153,7 +153,7 @@ async function fetchData() {
     if (kResp.ok) {
       const kData: NOAAKIndex[] = await kResp.json()
       if (kData.length > 0) {
-        kp = kData[kData.length - 1].kp ?? 2
+        kp = Number(kData[kData.length - 1].kp ?? 2)
         const timeTag = kData[kData.length - 1].time_tag
         const d = new Date(timeTag)
         document.getElementById('update-time')!.textContent =
@@ -168,10 +168,13 @@ async function fetchData() {
     if (sfiResp.ok) {
       const sfiData: NOAASFI[] = await sfiResp.json()
       if (sfiData.length > 0) {
-        sfi = sfiData[sfiData.length - 1].flux ?? 100
+        sfi = Number(sfiData[sfiData.length - 1].flux ?? 100)
       }
     }
   } catch {}
+
+  if (!Number.isFinite(kp)) kp = 2
+  if (!Number.isFinite(sfi)) sfi = 100
 
   // Actualizar UI
   const kEl = document.getElementById('kindex-val')!
