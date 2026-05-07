@@ -82,12 +82,13 @@ Abrir la URL temporal de Vercel y revisar:
 
 ### 5. Dominio final
 
-Cuando se compre o conecte `hj6abc.com`:
+Dominio inicial elegido: `hj6abc.lat`.
 
 1. En Vercel: Project Settings -> Domains.
-2. Agregar `hj6abc.com`.
+2. Agregar `hj6abc.lat`.
+3. Agregar tambien `www.hj6abc.lat` y elegir cual sera el dominio principal.
 3. Apuntar DNS segun instrucciones de Vercel.
-4. Confirmar que Astro mantiene `site: 'https://hj6abc.com'` en `web/astro.config.mjs`.
+4. Confirmar que Astro mantiene `site: 'https://hj6abc.lat'` en `web/astro.config.mjs`.
 
 ---
 
