@@ -1,0 +1,40 @@
+---
+interface Props {
+  band: '160m' | '80m' | '40m' | '20m' | '15m' | '10m' | '6m' | '2m' | '70cm' | string
+  status?: 'green' | 'yellow' | 'red' | 'unknown'
+  size?: 'sm' | 'md'
+}
+
+const { band, status = 'unknown', size = 'md' } = Astro.props
+
+const statusColor: Record<string, string> = {
+  green:   'var(--ok)',
+  yellow:  'var(--accent)',
+  red:     'var(--danger)',
+  unknown: 'var(--border)'
+}
+
+const color = statusColor[status]
+const fontSize = size === 'sm' ? '0.65rem' : '0.72rem'
+const padding = size === 'sm' ? '0.15rem 0.45rem' : '0.2rem 0.6rem'
+---
+
+<span
+  style={`
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: ${fontSize};
+    letter-spacing: 0.04em;
+    color: ${color};
+    border: 1px solid ${color};
+    padding: ${padding};
+    border-radius: 20px;
+    line-height: 1.4;
+    white-space: nowrap;
+    vertical-align: middle;
+  `}
+  aria-label={`Banda ${band}${status !== 'unknown' ? ` — ${status === 'green' ? 'abierta' : status === 'yellow' ? 'regular' : 'cerrada'}` : ''}`}
+>
+  {band}
+</span>

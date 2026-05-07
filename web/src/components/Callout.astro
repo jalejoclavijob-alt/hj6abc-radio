@@ -1,0 +1,65 @@
+---
+interface Props {
+  type?: 'info' | 'warning' | 'regulatory' | 'tip'
+  title?: string
+}
+
+const { type = 'info', title } = Astro.props
+
+const config = {
+  info: {
+    icon: 'ℹ',
+    borderColor: 'var(--accent)',
+    label: title ?? 'Nota'
+  },
+  warning: {
+    icon: '⚠',
+    borderColor: '#D97706',
+    label: title ?? 'Atención'
+  },
+  regulatory: {
+    icon: '§',
+    borderColor: 'var(--danger)',
+    label: title ?? 'Regulatorio'
+  },
+  tip: {
+    icon: '✦',
+    borderColor: 'var(--ok)',
+    label: title ?? 'Consejo técnico'
+  }
+}
+
+const { icon, borderColor, label } = config[type]
+---
+
+<aside
+  role="note"
+  style={`
+    border-left: 3px solid ${borderColor};
+    background: var(--bg-surface);
+    padding: 1rem 1.25rem;
+    border-radius: 0 4px 4px 0;
+    margin-block: 1.5rem;
+  `}
+>
+  <p
+    style={`
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: ${borderColor};
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    `}
+  >
+    <span aria-hidden="true">{icon}</span>
+    {label}
+  </p>
+  <div style="font-size: 0.92rem; color: var(--fg); line-height: 1.6;">
+    <slot />
+  </div>
+</aside>

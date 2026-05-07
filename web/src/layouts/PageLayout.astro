@@ -1,0 +1,39 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+
+interface Props {
+  title: string
+  description: string
+  canonical?: string
+  ogImage?: string
+  noindex?: boolean
+  schema?: Record<string, unknown> | Record<string, unknown>[]
+  wide?: boolean
+}
+
+const { title, description, canonical, ogImage, noindex, schema, wide = false } = Astro.props
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage={ogImage}
+  noindex={noindex}
+  schema={schema}
+>
+  <Header />
+  <main
+    style={`
+      max-width: ${wide ? '1200px' : '720px'};
+      margin-inline: auto;
+      padding: 2.5rem 1.5rem 4rem;
+      min-height: calc(100vh - 3.5rem - 280px);
+    `}
+  >
+    <slot />
+  </main>
+  <Footer />
+</BaseLayout>

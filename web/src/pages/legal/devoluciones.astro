@@ -1,0 +1,23 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+const updated = new Date('2026-05-01')
+---
+<PageLayout title="Política de Devoluciones — HJ6ABC" description="Política de devoluciones y reembolsos para productos digitales de hj6abc.com." noindex={true} wide={false}>
+  <section style="padding-block:2rem 1rem;"><p style="font-family:var(--font-mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.5rem;">Legal</p><h1 style="font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:0.5rem;">Política de Devoluciones</h1><p style="font-family:var(--font-mono);font-size:0.78rem;color:var(--fg-soft);">Última actualización: {updated.toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'})}</p></section>
+  <hr style="border-color:var(--border);margin-block:1.5rem;"/>
+  <article style="max-width:680px;font-size:0.95rem;line-height:1.75;color:var(--fg);">
+    <h2 style="font-size:1.1rem;margin-top:2rem;">Política general</h2>
+    <p>Los productos comercializados en hj6abc.com son archivos digitales de descarga inmediata. Por la naturaleza de los bienes digitales, <strong>no se realizan devoluciones automáticas</strong> una vez efectuada la descarga del producto.</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">Excepciones — cuándo se reembolsa</h2>
+    <p>Se procesa un reembolso completo en los siguientes casos:</p>
+    <ul style="padding-left:1.25rem;">
+      <li style="margin-bottom:0.5rem;"><strong>El archivo descargado está dañado o incompleto</strong> — el comprador envía evidencia (captura de pantalla del error) y se envía un reemplazo o se procesa el reembolso en 48 horas.</li>
+      <li style="margin-bottom:0.5rem;"><strong>El producto no corresponde a lo descrito en la página de venta</strong> — el comprador describe la discrepancia y se evalúa caso por caso.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Doble cobro técnico</strong> — si la plataforma de pago cobró dos veces por la misma compra.</li>
+    </ul>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">Cómo solicitar un reembolso</h2>
+    <p>Escriba a <a href="mailto:j.alejoclavijob@gmail.com">j.alejoclavijob@gmail.com</a> con el asunto "Reembolso" indicando: número de pedido (disponible en el correo de confirmación de Gumroad), el producto y el motivo de la solicitud. Las solicitudes se responden en un máximo de 48 horas hábiles.</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">Actualizaciones del producto</h2>
+    <p>Los compradores del Pack Codeplugs DMR reciben actualizaciones gratuitas durante 12 meses desde la fecha de compra. Las actualizaciones se envían al correo de compra cuando están disponibles, sin necesidad de comprar de nuevo.</p>
+  </article>
+</PageLayout>

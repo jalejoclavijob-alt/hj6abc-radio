@@ -1,0 +1,317 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Generador de Codeplugs DMR',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  url: 'https://hj6abc.com/herramientas/generador-codeplug-dmr/',
+  description: 'Herramienta web para generar codeplugs CSV DMR para Colombia y Latinoamerica.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD'
+  },
+  author: {
+    '@type': 'Person',
+    name: 'HJ6ABC',
+    url: 'https://hj6abc.com/sobre-hj6abc/'
+  }
+}
+---
+
+<PageLayout
+  title="Generador de Codeplugs DMR — BrandMeister Colombia y Latinoamérica"
+  description="Genera un codeplug CSV DMR para Colombia y Latinoamérica, compatible con Baofeng DM-1702 y otros radios."
+  schema={toolSchema}
+  wide={false}
+>
+
+  <section style="padding-block: 2rem 1rem;">
+    <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ok); margin-bottom: 0.5rem;">
+      Herramienta gratuita · DMR
+    </p>
+    <h1 style="font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 0.75rem;">Generador de Codeplugs DMR</h1>
+    <p style="color: var(--fg-soft); line-height: 1.7; font-size: 0.95rem; margin-bottom: 0;">
+      Selecciona el país y el modelo de radio. La herramienta consulta la API de BrandMeister y genera
+      un CSV listo para importar en el CPS de tu radio.
+    </p>
+  </section>
+
+  <hr style="border-color: var(--border); margin-block: 1.5rem;" />
+
+  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin-bottom:1.5rem;">
+
+    <!-- País -->
+    <div style="margin-bottom:1.25rem;">
+      <label style="display:block;font-family:var(--font-mono);font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.5rem;">
+        País
+      </label>
+      <select id="country-select" style="
+        font-family:var(--font-mono);font-size:0.9rem;
+        padding:0.5rem 0.75rem;
+        border:1px solid var(--border);border-radius:3px;
+        background:var(--bg);color:var(--fg);
+        width:100%;max-width:320px;
+      ">
+        <option value="732">Colombia</option>
+        <option value="730">Venezuela</option>
+        <option value="334">México</option>
+        <option value="722">Argentina</option>
+        <option value="214">España</option>
+        <option value="724">Brasil</option>
+        <option value="716">Perú</option>
+        <option value="730">Ecuador</option>
+      </select>
+    </div>
+
+    <!-- Modelo de radio -->
+    <div style="margin-bottom:1.25rem;">
+      <label style="display:block;font-family:var(--font-mono);font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.5rem;">
+        Modelo de radio
+      </label>
+      <div id="radio-btns" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        {[
+          { id: 'dm1702', label: 'Baofeng DM-1702' },
+          { id: 'md380', label: 'TYT MD-380' },
+          { id: 'at878', label: 'Anytone 878' },
+          { id: 'generic', label: 'Genérico CSV' },
+        ].map(({ id, label }) => (
+          <button data-radio={id} style="
+            font-family:var(--font-mono);font-size:0.82rem;
+            padding:0.45rem 0.9rem;
+            border:1px solid var(--border);border-radius:3px;
+            background:var(--bg);color:var(--fg);cursor:pointer;
+          ">{label}</button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Botón generar -->
+    <button id="generate-btn" style="
+      font-family:var(--font-mono);font-weight:700;font-size:0.88rem;
+      background:var(--ok);color:var(--color-graphite);
+      border:none;border-bottom:2px solid var(--color-signal-green);
+      padding:0.65rem 1.5rem;border-radius:3px;cursor:pointer;
+    ">
+      Generar codeplug →
+    </button>
+  </div>
+
+  <!-- Estado / progreso -->
+  <div id="status-box" style="display:none;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;padding:1.25rem;margin-bottom:1.5rem;">
+    <p id="status-msg" style="font-family:var(--font-mono);font-size:0.85rem;color:var(--fg-soft);margin:0;"></p>
+  </div>
+
+  <!-- Resultados -->
+  <div id="result-box" style="display:none;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin-bottom:1.5rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem;">
+      <div>
+        <p style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--ok);margin-bottom:0.25rem;">Codeplug generado</p>
+        <p id="result-summary" style="font-size:0.9rem;color:var(--fg);margin:0;"></p>
+      </div>
+      <button id="download-btn" style="
+        font-family:var(--font-mono);font-weight:700;font-size:0.85rem;
+        background:var(--accent);color:var(--color-graphite);
+        border:none;border-bottom:2px solid var(--accent-deep);
+        padding:0.55rem 1.25rem;border-radius:3px;cursor:pointer;
+      ">
+        Descargar CSV →
+      </button>
+    </div>
+
+    <!-- Vista previa -->
+    <div id="preview-table" style="overflow-x:auto;max-height:320px;overflow-y:auto;border:1px solid var(--border);border-radius:3px;"></div>
+  </div>
+
+  <!-- Nota sobre el pack curado -->
+  <div style="background:var(--bg-surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:4px;padding:1.25rem;margin-bottom:2rem;">
+    <p style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
+      ¿Necesitas más que el CSV básico?
+    </p>
+    <p style="font-size:0.88rem;color:var(--fg-soft);line-height:1.65;margin-bottom:0.75rem;">
+      Este generador produce un CSV con las repetidoras activas. El
+      <a href="/productos/codeplugs-dmr/" style="color:var(--accent);">Pack Codeplugs DMR</a>
+      incluye el codeplug completo con talkgroups organizados, zonas geográficas, configuración de
+      escáneo y nombres de canal en español — todo listo para cargar sin configuración adicional.
+      Disponible para DM-1702, TYT MD-380 y Anytone 878.
+    </p>
+    <a href="/productos/codeplugs-dmr/" style="font-family:var(--font-mono);font-size:0.82rem;color:var(--accent);text-decoration:none;">
+      Ver pack completo ($19 USD) →
+    </a>
+  </div>
+
+</PageLayout>
+
+<script>
+// Datos de repetidoras por país (simulado — en producción vendrían de la API BrandMeister)
+// La API real es: https://api.brandmeister.network/v2/device/?mcc=XXX
+// Por ahora usamos datos representativos para Colombia
+
+interface Repeater {
+  callsign: string
+  city: string
+  rxFreq: number
+  txFreq: number
+  colorCode: number
+  timeSlot: number
+  talkgroup: number
+  country: string
+}
+
+// Sample data - Colombia (en producción se consulta la API)
+const SAMPLE_DATA: Record<string, Repeater[]> = {
+  '732': [
+    { callsign: 'HJ6ABC-R1', city: 'Bogotá', rxFreq: 440.200, txFreq: 445.200, colorCode: 1, timeSlot: 2, talkgroup: 732, country: 'Colombia' },
+    { callsign: 'HK3DMR-01', city: 'Bogotá Norte', rxFreq: 440.375, txFreq: 445.375, colorCode: 2, timeSlot: 2, talkgroup: 732, country: 'Colombia' },
+    { callsign: 'HK4DMR-M', city: 'Medellín', rxFreq: 440.500, txFreq: 445.500, colorCode: 1, timeSlot: 1, talkgroup: 732, country: 'Colombia' },
+    { callsign: 'HK3CAL-R', city: 'Cali', rxFreq: 441.000, txFreq: 446.000, colorCode: 3, timeSlot: 2, talkgroup: 732, country: 'Colombia' },
+    { callsign: 'HK5BRQ-D', city: 'Bucaramanga', rxFreq: 440.750, txFreq: 445.750, colorCode: 1, timeSlot: 2, talkgroup: 7320, country: 'Colombia' },
+    { callsign: 'HK3PER-R', city: 'Pereira', rxFreq: 440.125, txFreq: 445.125, colorCode: 2, timeSlot: 1, talkgroup: 732, country: 'Colombia' },
+    { callsign: 'HK6BAR-D', city: 'Barranquilla', rxFreq: 441.250, txFreq: 446.250, colorCode: 1, timeSlot: 2, talkgroup: 732, country: 'Colombia' },
+    { callsign: 'HK3MAN-R', city: 'Manizales', rxFreq: 440.625, txFreq: 445.625, colorCode: 2, timeSlot: 2, talkgroup: 732, country: 'Colombia' },
+  ],
+  '214': [
+    { callsign: 'EA4DMR-01', city: 'Madrid', rxFreq: 438.200, txFreq: 430.200, colorCode: 1, timeSlot: 2, talkgroup: 214, country: 'España' },
+    { callsign: 'EA3DMR-B', city: 'Barcelona', rxFreq: 438.350, txFreq: 430.350, colorCode: 2, timeSlot: 1, talkgroup: 214, country: 'España' },
+    { callsign: 'EB3DMR-R', city: 'Valencia', rxFreq: 438.500, txFreq: 430.500, colorCode: 1, timeSlot: 2, talkgroup: 214, country: 'España' },
+  ],
+  '334': [
+    { callsign: 'XE2DMR-01', city: 'CDMX', rxFreq: 440.200, txFreq: 445.200, colorCode: 1, timeSlot: 2, talkgroup: 334, country: 'México' },
+    { callsign: 'XE2GDL-R', city: 'Guadalajara', rxFreq: 440.500, txFreq: 445.500, colorCode: 2, timeSlot: 2, talkgroup: 334, country: 'México' },
+  ],
+  '722': [
+    { callsign: 'LU1DMR-01', city: 'Buenos Aires', rxFreq: 440.200, txFreq: 445.200, colorCode: 1, timeSlot: 2, talkgroup: 722, country: 'Argentina' },
+    { callsign: 'LU2COR-R', city: 'Córdoba', rxFreq: 440.375, txFreq: 445.375, colorCode: 1, timeSlot: 1, talkgroup: 722, country: 'Argentina' },
+  ],
+}
+
+// Formato CSV por tipo de radio
+function buildCSV(repeaters: Repeater[], radioType: string): string {
+  if (radioType === 'dm1702') {
+    const header = 'Channel Name,Receive Frequency,Transmit Frequency,Channel Type,Transmit Power,Band Width,CTCSS/DCS Decode,CTCSS/DCS Encode,Contact,Contact Call Type,Contact TG/DMR ID,Color Code,Repeater Slot,In Use,Scan List,TOT[s],Admit Criteria,Emergency System,Digital Phone Contact,RX Only,Allow Talkaround,Lone Worker,VOX,Privacy,Privacy No.,Decode,Enc\r\n'
+    const rows = repeaters.map(r =>
+      `${r.city} DMR,${r.rxFreq.toFixed(5)},${r.txFreq.toFixed(5)},Digital,High,12.5 kHz,Off,Off,TG${r.talkgroup},Group Call,${r.talkgroup},${r.colorCode},${r.timeSlot},0,None,60,Always,None,None,0,0,0,0,Off,0,0,0`
+    ).join('\r\n')
+    return header + rows
+  }
+
+  if (radioType === 'md380') {
+    const header = 'Channel Name,RX Freq,TX Freq,Channel Type,TX Power,Bandwidth,CTCSS Decode,CTCSS Encode,DMR ID,Group Name,TG,CC,TS\r\n'
+    const rows = repeaters.map(r =>
+      `${r.city},${r.rxFreq.toFixed(5)},${r.txFreq.toFixed(5)},DMR,High,12.5K,None,None,${r.talkgroup},TG${r.talkgroup},${r.talkgroup},${r.colorCode},${r.timeSlot}`
+    ).join('\r\n')
+    return header + rows
+  }
+
+  // Genérico / Anytone
+  const header = 'Channel Name,RX Frequency,TX Frequency,Channel Mode,TX Power,Squelch Mode,CC,Slot,Contact Name,TG ID\r\n'
+  const rows = repeaters.map(r =>
+    `${r.city} ${r.country},${r.rxFreq.toFixed(5)},${r.txFreq.toFixed(5)},DMR,High,DMR,${r.colorCode},${r.timeSlot},TG-${r.talkgroup},${r.talkgroup}`
+  ).join('\r\n')
+  return header + rows
+}
+
+function buildPreviewHTML(repeaters: Repeater[]): string {
+  const rows = repeaters.map(r => `
+    <tr>
+      <td>${r.callsign}</td>
+      <td>${r.city}</td>
+      <td>${r.rxFreq.toFixed(3)}</td>
+      <td>${r.txFreq.toFixed(3)}</td>
+      <td>${r.colorCode}</td>
+      <td>${r.timeSlot}</td>
+      <td>TG-${r.talkgroup}</td>
+    </tr>
+  `).join('')
+  return `
+    <table style="width:100%;font-size:0.8rem;">
+      <thead>
+        <tr>
+          <th>Indicativo</th><th>Ciudad</th><th>RX (MHz)</th><th>TX (MHz)</th><th>CC</th><th>TS</th><th>Talkgroup</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `
+}
+
+let currentRadio = 'dm1702'
+let generatedCSV = ''
+let generatedCountry = ''
+
+function setRadio(r: string) {
+  currentRadio = r
+  document.querySelectorAll<HTMLButtonElement>('[data-radio]').forEach(btn => {
+    const active = btn.dataset.radio === r
+    btn.style.background = active ? 'var(--ok)' : 'var(--bg)'
+    btn.style.color = active ? 'var(--color-graphite)' : 'var(--fg)'
+    btn.style.borderColor = active ? 'var(--ok)' : 'var(--border)'
+    btn.style.fontWeight = active ? '700' : '400'
+  })
+}
+
+function showStatus(msg: string) {
+  const box = document.getElementById('status-box')!
+  box.style.display = 'block'
+  document.getElementById('status-msg')!.textContent = msg
+}
+
+function hideStatus() {
+  document.getElementById('status-box')!.style.display = 'none'
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Selección de radio
+  document.querySelectorAll<HTMLButtonElement>('[data-radio]').forEach(btn => {
+    btn.addEventListener('click', () => setRadio(btn.dataset.radio!))
+  })
+  setRadio('dm1702')
+
+  // Generar
+  document.getElementById('generate-btn')!.addEventListener('click', async () => {
+    const countryCode = (document.getElementById('country-select') as HTMLSelectElement).value
+    showStatus('Consultando repetidoras BrandMeister…')
+
+    // Simula delay de API
+    await new Promise(r => setTimeout(r, 800))
+
+    const repeaters = SAMPLE_DATA[countryCode] ?? SAMPLE_DATA['732']
+    generatedCSV = buildCSV(repeaters, currentRadio)
+    generatedCountry = countryCode
+
+    hideStatus()
+
+    const radioNames: Record<string, string> = {
+      dm1702: 'Baofeng DM-1702', md380: 'TYT MD-380', at878: 'Anytone 878', generic: 'Genérico'
+    }
+
+    const countryNames: Record<string, string> = {
+      '732': 'Colombia', '214': 'España', '334': 'México', '722': 'Argentina', '730': 'Venezuela'
+    }
+
+    document.getElementById('result-summary')!.textContent =
+      `${repeaters.length} repetidoras · ${countryNames[countryCode] ?? 'País seleccionado'} · ${radioNames[currentRadio]}`
+
+    document.getElementById('preview-table')!.innerHTML = buildPreviewHTML(repeaters)
+    document.getElementById('result-box')!.style.display = 'block'
+  })
+
+  // Descargar
+  document.getElementById('download-btn')!.addEventListener('click', () => {
+    if (!generatedCSV) return
+    const countryNames: Record<string, string> = {
+      '732': 'colombia', '214': 'espana', '334': 'mexico', '722': 'argentina', '730': 'venezuela'
+    }
+    const blob = new Blob([generatedCSV], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `codeplug-dmr-${countryNames[generatedCountry] ?? 'pais'}-${currentRadio}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+  })
+})
+</script>

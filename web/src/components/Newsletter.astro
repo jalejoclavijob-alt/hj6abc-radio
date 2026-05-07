@@ -1,0 +1,180 @@
+---
+interface Props {
+  variant?: 'inline' | 'sidebar' | 'section'
+  headline?: string
+  description?: string
+  formId?: string
+}
+
+const {
+  variant = 'inline',
+  headline = 'Tabla de Frecuencias DMR Colombia — gratis',
+  description = 'Más de 140 repetidoras organizadas por zona, con talkgroups y color codes. Recíbela ahora y empieza a operar hoy.',
+  formId = `nl-${Math.random().toString(36).slice(2, 8)}`,
+} = Astro.props
+
+const isSection = variant === 'section'
+---
+
+<div
+  id={`${formId}-wrap`}
+  style={`
+    ${isSection
+      ? 'background: var(--nav-bg); color: var(--nav-fg); padding: 2.5rem 2rem; border-radius: 4px; text-align: center;'
+      : 'background: var(--bg-surface); border: 1px solid var(--border); padding: 1.5rem; border-radius: 4px; border-left: 3px solid var(--accent);'}
+  `}
+>
+  <p
+    style={`
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: ${isSection ? '1.4rem' : '1rem'};
+      margin-bottom: 0.5rem;
+      color: ${isSection ? 'var(--nav-fg)' : 'var(--fg)'};
+      line-height: 1.3;
+    `}
+  >
+    {headline}
+  </p>
+  <p
+    style={`
+      font-size: 0.88rem;
+      color: ${isSection ? 'rgba(255,255,255,0.75)' : 'var(--fg-soft)'};
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    `}
+  >
+    {description}
+  </p>
+
+  <!-- Formulario de captura — ConvertKit se embebe aquí en producción -->
+  <form
+    id={formId}
+    style="display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-start;"
+    aria-label="Formulario para recibir la tabla de frecuencias DMR"
+    novalidate
+  >
+    <input
+      type="email"
+      name="email"
+      id={`${formId}-email`}
+      required
+      placeholder="tu@email.com"
+      autocomplete="email"
+      style="
+        flex: 1;
+        min-width: 200px;
+        background: var(--bg);
+        color: var(--fg);
+        border: 1px solid var(--border);
+        padding: 0.5rem 0.85rem;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        border-radius: 3px;
+        outline: none;
+      "
+    />
+    <button
+      type="submit"
+      id={`${formId}-btn`}
+      style="
+        background: var(--accent);
+        color: var(--color-graphite);
+        border: none;
+        border-bottom: 2px solid var(--accent-deep);
+        padding: 0.5rem 1.1rem;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        border-radius: 3px;
+        cursor: pointer;
+        white-space: nowrap;
+      "
+    >
+      Enviarme la tabla →
+    </button>
+  </form>
+
+  <!-- Mensaje de estado (oculto por defecto) -->
+  <div
+    id={`${formId}-status`}
+    role="status"
+    aria-live="polite"
+    style="display: none; margin-top: 0.75rem; padding: 0.6rem 0.85rem; border-radius: 3px; font-family: var(--font-mono); font-size: 0.82rem;"
+  ></div>
+
+  <p
+    id={`${formId}-fine`}
+    style="font-size: 0.72rem; color: var(--fg-soft); margin-top: 0.6rem; margin-bottom: 0;"
+  >
+    Sin spam. Puedes darte de baja cuando quieras.
+  </p>
+</div>
+
+<script define:vars={{ formId }}>
+;(function () {
+  var form   = document.getElementById(formId)
+  var email  = document.getElementById(formId + '-email')
+  var btn    = document.getElementById(formId + '-btn')
+  var status = document.getElementById(formId + '-status')
+  var fine   = document.getElementById(formId + '-fine')
+
+  if (!form) return
+
+  function showStatus(msg, type) {
+    // type: 'loading' | 'success' | 'error'
+    var bg = type === 'success'
+      ? 'background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); border: 1px solid var(--ok);'
+      : type === 'error'
+      ? 'background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); border: 1px solid var(--danger);'
+      : 'background: var(--bg-surface); color: var(--fg-soft); border: 1px solid var(--border);'
+    status.setAttribute('style', status.getAttribute('style').replace('display: none', 'display: block') + bg)
+    status.textContent = msg
+  }
+
+  function setLoading(loading) {
+    btn.disabled = loading
+    btn.textContent = loading ? 'Enviando…' : 'Enviarme la tabla →'
+    btn.style.opacity = loading ? '0.65' : '1'
+    email.disabled = loading
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault()
+
+    var val = email.value.trim()
+    if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      status.setAttribute('style',
+        'display: block; margin-top: 0.75rem; padding: 0.6rem 0.85rem; border-radius: 3px; font-family: var(--font-mono); font-size: 0.82rem; ' +
+        'background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); border: 1px solid var(--danger);'
+      )
+      status.textContent = 'Ingresa un correo electrónico válido.'
+      email.focus()
+      return
+    }
+
+    setLoading(true)
+    status.setAttribute('style',
+      'display: block; margin-top: 0.75rem; padding: 0.6rem 0.85rem; border-radius: 3px; font-family: var(--font-mono); font-size: 0.82rem; ' +
+      'background: var(--bg-surface); color: var(--fg-soft); border: 1px solid var(--border);'
+    )
+    status.textContent = 'Enviando…'
+
+    // ---------------------------------------------------------------
+    // TODO: reemplazar con el endpoint real de ConvertKit / Mailchimp
+    // ---------------------------------------------------------------
+    setTimeout(function () {
+      // Simulación de envío exitoso
+      setLoading(false)
+      form.style.display = 'none'
+      if (fine) fine.style.display = 'none'
+      status.setAttribute('style',
+        'display: block; margin-top: 0.75rem; padding: 0.6rem 0.85rem; border-radius: 3px; font-family: var(--font-mono); font-size: 0.82rem; ' +
+        'background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); border: 1px solid var(--ok);'
+      )
+      status.textContent = '✓ Listo — revisa tu bandeja de entrada (y la carpeta de spam por si acaso).'
+    }, 1200)
+  })
+})()
+</script>

@@ -1,0 +1,109 @@
+---
+const year = new Date().getFullYear()
+---
+
+<footer
+  style="
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    border-top: 1px solid var(--border);
+    margin-top: 5rem;
+  "
+>
+  <div
+    style="
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: 3rem 1.5rem 2rem;
+    "
+  >
+    <!-- Grid principal -->
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 2.5rem;
+        margin-bottom: 2.5rem;
+      "
+    >
+      <!-- Identidad -->
+      <div>
+        <p style="font-family: var(--font-mono); font-weight: 700; font-size: 1rem; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+          HJ6ABC <span style="color: var(--accent);">·</span> radio
+        </p>
+        <p style="font-size: 0.82rem; opacity: 0.65; line-height: 1.6; margin-bottom: 1rem;">
+          Radioafición técnica en español.<br />
+          Antenas, DMR y EmComm desde Colombia.
+        </p>
+        <p style="font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.5; letter-spacing: 0.06em;">
+          73 DE HJ6ABC
+        </p>
+      </div>
+
+      <!-- Pilares -->
+      <div>
+        <p style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.75rem;">Pilares</p>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem;">
+          <li><a href="/pilares/hf-antenas/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">HF y Antenas</a></li>
+          <li><a href="/pilares/dmr-digital/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Modos Digitales DMR</a></li>
+          <li><a href="/pilares/vhf-emergencias/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">VHF y Emergencias</a></li>
+        </ul>
+      </div>
+
+      <!-- Herramientas -->
+      <div>
+        <p style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.75rem;">Herramientas</p>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem;">
+          <li><a href="/herramientas/calculadora-antenas/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Calculadora de Antenas</a></li>
+          <li><a href="/herramientas/semaforo-propagacion/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Semáforo de Propagación</a></li>
+          <li><a href="/herramientas/generador-codeplug-dmr/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Generador Codeplug DMR</a></li>
+        </ul>
+      </div>
+
+      <!-- Productos -->
+      <div>
+        <p style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.75rem;">Productos</p>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem;">
+          <li><a href="/productos/codeplugs-dmr/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Codeplugs DMR — $19</a></li>
+          <li><a href="/productos/planos-antenas/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Planos de Antenas — $14.99</a></li>
+          <li><a href="/productos/guia-mintic/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Guía MinTIC — $24.99</a></li>
+          <li><a href="/consultoria/" style="color: var(--accent); text-decoration: none; font-size: 0.85rem;">Consultoría 1:1 →</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal y contacto -->
+      <div>
+        <p style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.75rem;">Legal</p>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem;">
+          <li><a href="/legal/privacidad/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Privacidad</a></li>
+          <li><a href="/legal/terminos/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Términos de uso</a></li>
+          <li><a href="/legal/devoluciones/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Devoluciones</a></li>
+          <li><a href="/legal/disclaimer-tecnico/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8;">Disclaimer técnico</a></li>
+          <li><a href="/contacto/" style="color: var(--nav-fg); text-decoration: none; font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem; display: block;">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Barra inferior -->
+    <div
+      style="
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding-top: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.75rem;
+        opacity: 0.55;
+      "
+    >
+      <p style="margin: 0;">
+        © {year} HJ6ABC · radio. Contenido bajo licencia CC BY-NC 4.0.
+      </p>
+      <p style="margin: 0; font-family: var(--font-mono); letter-spacing: 0.04em;">
+        Toda actividad comercial ocurre fuera del aire. Cumplimiento: Res. MinTIC / Parte 97.113 FCC.
+      </p>
+    </div>
+  </div>
+</footer>

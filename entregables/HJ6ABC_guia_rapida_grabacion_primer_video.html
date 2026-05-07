@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>HJ6ABC - Guia rapida de grabacion</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 12mm 12mm;
+    }
+
+    :root {
+      --ink: #1A1814;
+      --soft: #4A463E;
+      --paper: #F4EFE6;
+      --line: #C8C0B0;
+      --amber: #D97706;
+      --deep: #92400E;
+      --panel: #2B2A28;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: white;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.35;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      padding: 13px 16px;
+      background: var(--panel);
+      color: #F4EFE6;
+      font-size: 19pt;
+      line-height: 1.12;
+      border-left: 8px solid var(--amber);
+    }
+
+    h2 {
+      margin: 14px 0 6px;
+      padding: 5px 0 3px;
+      color: var(--deep);
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5pt;
+      break-after: avoid;
+    }
+
+    h3 {
+      margin: 10px 0 4px;
+      color: var(--ink);
+      font-size: 10.8pt;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 5px;
+    }
+
+    ul, ol {
+      margin: 4px 0 7px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    blockquote {
+      margin: 6px 0 8px;
+      padding: 7px 10px;
+      border-left: 4px solid var(--amber);
+      background: var(--paper);
+      font-style: italic;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.6pt;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px;
+      font-size: 8.8pt;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--panel);
+      color: #F4EFE6;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 9px 0;
+    }
+
+    strong {
+      color: var(--panel);
+    }
+
+    .note {
+      margin-top: 8px;
+      padding: 7px 10px;
+      background: rgba(217, 119, 6, 0.1);
+      border-left: 4px solid var(--amber);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>HJ6ABC - Guia rapida para grabar el primer video</h1>
+<h2>Video</h2>
+<p><strong>Titulo:</strong> Baofeng DM-1702: solucion al error Radio Read Fail en Windows 11<br><strong>Duracion ideal:</strong> 10 a 14 minutos<br><strong>Objetivo:</strong> ayudar al usuario a descubrir si el fallo esta en driver, puerto COM, CPS, modo de programacion, bateria, cable o USB.</p>
+<hr>
+<h2>Antes de grabar</h2>
+<p>Tener listo sobre la mesa:</p>
+<ul>
+<li>Baofeng DM-1702 con bateria cargada.</li>
+<li>Cable de programacion.</li>
+<li>PC con Windows 10/11.</li>
+<li>CPS abierto.</li>
+<li>Administrador de dispositivos abierto.</li>
+<li>Si es posible, una captura o intento real del error &quot;Radio Read Fail&quot;.</li>
+</ul>
+<p>No explicar todavia todo DMR, BrandMeister ni codeplugs. Este video solo resuelve que el radio pueda leer correctamente.</p>
+<hr>
+<h2>Estructura de grabacion</h2>
+<h3>1. Hook - 20 segundos</h3>
+<p>Decir mirando a camara:</p>
+<blockquote>
+<p>Si tu Baofeng DM-1702 llega al 3%, se queda pensando y despues aparece &quot;Radio Read Fail&quot;, no empieces comprando otro cable ni reinstalando Windows. Vamos a revisar las causas reales, en orden.</p>
+</blockquote>
+<p>Mostrar: radio + cable.</p>
+<h3>2. Presentacion breve - 30 segundos</h3>
+<blockquote>
+<p>Soy HJ6ABC, radioaficionado en Colombia. En este canal vamos a trabajar radioaficion tecnica en espanol: DMR, antenas HF y equipos reales, sin vender humo.</p>
+</blockquote>
+<h3>3. Mapa del diagnostico - 40 segundos</h3>
+<p>Decir:</p>
+<blockquote>
+<p>Este error casi siempre esta en una de cinco capas: driver, puerto COM, CPS, modo de programacion o bateria/cable/USB.</p>
+</blockquote>
+<p>Mostrar o mencionar:</p>
+<ol>
+<li>Driver CH340/CH341.</li>
+<li>Puerto COM en Windows.</li>
+<li>Puerto COM dentro del CPS.</li>
+<li>Modo programacion del radio.</li>
+<li>Bateria, cable y puerto USB.</li>
+</ol>
+<h3>4. Paso 1: driver y puerto COM - 2 minutos</h3>
+<p>Mostrar Administrador de dispositivos.</p>
+<p>Decir:</p>
+<ul>
+<li>Si no aparece ningun COM, Windows no esta viendo el cable.</li>
+<li>Si aparece triangulo amarillo, el driver esta mal.</li>
+<li>Si aparece COM3, COM4 o similar sin error, anotar ese numero.</li>
+<li>El puerto puede cambiar si se conecta a otro USB.</li>
+</ul>
+<p>Pregunta para comentarios:</p>
+<blockquote>
+<p>Si a ti te aparece otro nombre de dispositivo, dejalo en comentarios con tu version de Windows.</p>
+</blockquote>
+<h3>5. Paso 2: configurar COM en CPS - 1.5 minutos</h3>
+<p>Mostrar CPS.</p>
+<p>Ir a:</p>
+<p><code>Options &gt; Set COM Port</code></p>
+<p>Decir:</p>
+<ul>
+<li>El COM del CPS debe ser el mismo que aparece en Windows.</li>
+<li>Si Windows dice COM4 y el CPS esta en COM3, va a fallar.</li>
+<li>Si no funciona, cerrar y abrir el CPS despues de cambiar el puerto.</li>
+</ul>
+<h3>6. Paso 3: modo programacion - 2 minutos</h3>
+<p>Mostrar el procedimiento real:</p>
+<ol>
+<li>Apagar el radio.</li>
+<li>Conectar el cable al radio.</li>
+<li>Conectar el cable al PC.</li>
+<li>Encender el radio con el cable ya puesto.</li>
+<li>Intentar leer desde el CPS.</li>
+</ol>
+<p>Frase importante:</p>
+<blockquote>
+<p>Este es el punto donde mas gente se queda pegada: el radio parece encendido normal, pero no esta listo para que el CPS lo lea.</p>
+</blockquote>
+<h3>7. Paso 4: bateria, cable y USB - 1.5 minutos</h3>
+<p>Mostrar:</p>
+<ul>
+<li>Bateria cargada.</li>
+<li>Cable de programacion.</li>
+<li>Puerto USB del PC.</li>
+</ul>
+<p>Decir:</p>
+<ul>
+<li>Usar bateria sobre 50%.</li>
+<li>Probar un puerto USB trasero del PC.</li>
+<li>Evitar hubs en el primer intento.</li>
+<li>No usar cable de carga como cable de programacion.</li>
+</ul>
+<h3>8. Diagnostico rapido - 1 minuto</h3>
+<p>Decir:</p>
+<table>
+<thead>
+<tr>
+<th>Cuando falla</th>
+<th>Revisar primero</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Falla inmediatamente</td>
+<td>Driver, COM o cable</td>
+</tr>
+<tr>
+<td>Falla al 3-5%</td>
+<td>Modo de programacion</td>
+</tr>
+<tr>
+<td>Falla a mitad de lectura</td>
+<td>Bateria, USB o cable</td>
+</tr>
+</tbody></table>
+<h3>9. Cierre - 1 minuto</h3>
+<p>Decir:</p>
+<blockquote>
+<p>Cuando el radio ya lee al 100%, ahi si vale la pena hablar de canales, zonas, talkgroups y codeplug. Si todavia no lee, primero hay que lograr comunicacion estable entre PC y radio.</p>
+</blockquote>
+<p>CTA:</p>
+<blockquote>
+<p>Te dejo en la descripcion la guia escrita con el checklist completo. Y el siguiente video sera como programar el DM-1702 desde cero.</p>
+</blockquote>
+<p>Pregunta final:</p>
+<blockquote>
+<p>Dejame en comentarios: que Windows usas, que version del CPS tienes y en que porcentaje falla la lectura.</p>
+</blockquote>
+<hr>
+<h2>Comentario fijado sugerido</h2>
+<p>Para ayudarte mejor, deja tu caso asi:</p>
+<ol>
+<li>Windows:</li>
+<li>Version del CPS:</li>
+<li>El error aparece: inmediato / 3-5% / mitad de lectura</li>
+<li>Puerto COM:</li>
+<li>Cable: original o generico</li>
+</ol>
+<p>73 de HJ6ABC.</p>
+
+    <p class="note">Guia rapida preparada para HJ6ABC. Usar como apoyo durante la grabacion.</p>
+  </main>
+</body>
+</html>

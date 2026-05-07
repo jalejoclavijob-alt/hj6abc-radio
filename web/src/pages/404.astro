@@ -1,0 +1,75 @@
+---
+import PageLayout from '../layouts/PageLayout.astro'
+---
+
+<PageLayout
+  title="Página no encontrada — HJ6ABC"
+  description="La página que buscas no existe o fue movida."
+  noindex={true}
+>
+
+  <section style="padding-block: 5rem 4rem; max-width: 560px; text-align: center; margin-inline: auto;">
+
+    <p style="font-family: var(--font-mono); font-size: 4rem; font-weight: 700; color: var(--border); line-height: 1; margin-bottom: 1.5rem;">
+      404
+    </p>
+
+    <h1 style="font-size: 1.3rem; margin-bottom: 0.75rem; color: var(--fg);">
+      Frecuencia no encontrada
+    </h1>
+
+    <p style="font-size: 0.92rem; color: var(--fg-soft); line-height: 1.7; margin-bottom: 2rem;">
+      La página que buscas no existe o fue movida a otra ruta.
+      Puede que el enlace esté desactualizado o hayas escrito mal la URL.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+      <a
+        href="/"
+        style="
+          background: var(--accent);
+          color: var(--color-graphite);
+          font-family: var(--font-mono);
+          font-weight: 700;
+          font-size: 0.85rem;
+          text-decoration: none;
+          padding: 0.6rem 1.2rem;
+          border-radius: 3px;
+          border-bottom: 2px solid var(--accent-deep);
+        "
+      >
+        ← Inicio
+      </a>
+      <a
+        href="/blog/"
+        style="
+          color: var(--fg);
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
+          text-decoration: none;
+          padding: 0.6rem 1rem;
+          border: 1px solid var(--border);
+          border-radius: 3px;
+        "
+      >
+        Blog
+      </a>
+      <a
+        href="/herramientas/"
+        style="
+          color: var(--fg);
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
+          text-decoration: none;
+          padding: 0.6rem 1rem;
+          border: 1px solid var(--border);
+          border-radius: 3px;
+        "
+      >
+        Herramientas
+      </a>
+    </div>
+
+  </section>
+
+</PageLayout>

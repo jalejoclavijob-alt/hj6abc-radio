@@ -1,0 +1,170 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import Card from '../../components/Card.astro'
+import Newsletter from '../../components/Newsletter.astro'
+import { getCollection } from 'astro:content'
+
+const posts = await getCollection('blog', p =>
+  !p.data.draft && p.data.category === 'VHF & Emergencias'
+)
+const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+---
+
+<PageLayout
+  title="VHF y Comunicaciones de Emergencia — EmComm desde Colombia"
+  description="Preparación de estaciones para comunicaciones de emergencia: go-boxes, radios Motorola PRO 5100, energía solar y planes EmComm para comunidades."
+  wide={true}
+>
+
+  <!-- Hero del pilar -->
+  <section style="padding-block: 3rem 2.5rem; border-bottom: 1px solid var(--border); max-width: 820px;">
+    <p style="
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--danger);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    ">
+      <span style="font-size: 1.2rem; line-height: 1;">⋄</span>
+      Pilar 3 de 3
+    </p>
+    <h1 style="font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 1rem; line-height: 1.2;">
+      VHF y Comunicaciones de Emergencia
+    </h1>
+    <p style="font-size: 1.05rem; color: var(--fg-soft); line-height: 1.7; max-width: 640px; margin-bottom: 1.5rem;">
+      Cuando las redes celulares fallan, la radio sigue funcionando. Este pilar cubre cómo
+      preparar una estación de emergencias real: desde adaptar un radio comercial robusto hasta
+      diseñar una go-box con autonomía solar y planes de comunicación para tu comunidad.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      {['Motorola PRO 5100', 'EmComm', 'Go-Box', 'LiFePO4', 'Anderson Powerpole'].map(tag => (
+        <span style="
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
+          color: var(--fg-soft);
+          border: 1px solid var(--border);
+          padding: 0.15rem 0.5rem;
+          border-radius: 3px;
+        ">{tag}</span>
+      ))}
+    </div>
+  </section>
+
+  <!-- Temas cubiertos -->
+  <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+    <h2 style="
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+      margin-bottom: 1.5rem;
+    ">Temas cubiertos</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+      {[
+        {
+          title: 'Motorola PRO 5100',
+          desc: 'Adaptación para bandas de aficionado, programación con CPS, reemplazos de batería y configuración para uso EmComm.',
+          icon: '⊞',
+        },
+        {
+          title: 'Go-Box técnica',
+          desc: 'Diseño completo de go-box: maletín Pelican/Nanuk, baterías LiFePO4 Bioenno, controlador MPPT, conectores Anderson Powerpole y paneles impresos en 3D.',
+          icon: '□',
+        },
+        {
+          title: 'Energía autónoma',
+          desc: 'Cálculo de autonomía, configuración de paneles solares flexibles, controladores de carga MPPT Genasun y monitoreo de consumo con telemetría.',
+          icon: '◑',
+        },
+        {
+          title: 'Planes EmComm',
+          desc: 'Estructura de grupos de comunicación de emergencia, protocolos de activación, frecuencias de guardia y coordinación con organismos civiles.',
+          icon: '◇',
+        },
+      ].map(item => (
+        <div style="
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          border-top: 3px solid var(--danger);
+          border-radius: 4px;
+          padding: 1.25rem;
+        ">
+          <p style="
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+          ">{item.icon}</p>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.4rem;">{item.title}</h3>
+          <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Artículos del pilar -->
+  {sortedPosts.length > 0 ? (
+    <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+      <h2 style="
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--fg-soft);
+        margin-bottom: 1.5rem;
+      ">Artículos</h2>
+      <div style="display: flex; flex-direction: column; gap: 0.85rem; max-width: 720px;">
+        {sortedPosts.map(post => (
+          <Card variant="post" href={`/blog/${post.slug}/`}>
+            <h3 style="font-size: 0.98rem; font-weight: 600; margin-bottom: 0.3rem; line-height: 1.4; color: var(--fg);">
+              {post.data.title}
+            </h3>
+            <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.55;">
+              {post.data.description}
+            </p>
+          </Card>
+        ))}
+      </div>
+    </section>
+  ) : (
+    <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+      <div style="
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--danger);
+        border-radius: 4px;
+        padding: 1.5rem;
+        max-width: 640px;
+      ">
+        <p style="
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--danger);
+          margin-bottom: 0.5rem;
+        ">En preparación</p>
+        <p style="color: var(--fg-soft); font-size: 0.9rem; line-height: 1.65; margin: 0;">
+          Los artículos de este pilar están en preparación. El primero cubrirá el diseño
+          completo de una go-box con especificaciones técnicas y lista de materiales en COP y USD.
+          Suscríbete abajo para recibir una notificación.
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section style="padding-block: 3rem;">
+    <Newsletter variant="section" />
+  </section>
+
+</PageLayout>

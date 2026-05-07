@@ -1,0 +1,24 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+const updated = new Date('2026-05-01')
+---
+<PageLayout title="Disclaimer Técnico — HJ6ABC" description="Aviso de exención de responsabilidad técnica para el contenido de radioafición publicado en hj6abc.com." noindex={true} wide={false}>
+  <section style="padding-block:2rem 1rem;"><p style="font-family:var(--font-mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.5rem;">Legal</p><h1 style="font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:0.5rem;">Disclaimer Técnico</h1><p style="font-family:var(--font-mono);font-size:0.78rem;color:var(--fg-soft);">Última actualización: {updated.toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'})}</p></section>
+  <hr style="border-color:var(--border);margin-block:1.5rem;"/>
+  <article style="max-width:680px;font-size:0.95rem;line-height:1.75;color:var(--fg);">
+    <h2 style="font-size:1.1rem;margin-top:2rem;">Carácter informativo del contenido</h2>
+    <p>Todo el contenido publicado en hj6abc.com (artículos, guías, herramientas web, planos, codeplugs y materiales descargables) tiene carácter exclusivamente educativo e informativo. No constituye asesoría técnica personalizada.</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">Responsabilidad del operador de radio</h2>
+    <p>La modificación, instalación y operación de equipos de radiocomunicaciones implica riesgos eléctricos, de radiofrecuencia y regulatorios. Es responsabilidad exclusiva del usuario:</p>
+    <ul style="padding-left:1.25rem;">
+      <li style="margin-bottom:0.5rem;">Verificar que su instalación cumple con los requisitos de la licencia de radioaficionado emitida por el MinTIC (Colombia) o la entidad reguladora de su país.</li>
+      <li style="margin-bottom:0.5rem;">Asegurarse de que las modificaciones realizadas a equipos no infringen la garantía del fabricante ni las regulaciones de certificación de equipos.</li>
+      <li style="margin-bottom:0.5rem;">Tomar las precauciones de seguridad eléctrica necesarias al trabajar con equipos conectados a la red eléctrica o a instalaciones de antenas elevadas.</li>
+      <li style="margin-bottom:0.5rem;">Cumplir con las restricciones de potencia, bandas de frecuencia y modos de emisión autorizados por su categoría de licencia.</li>
+    </ul>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">Exención de responsabilidad</h2>
+    <p>El operador de hj6abc.com no se hace responsable de daños directos, indirectos, incidentales o consecuentes que puedan derivarse del uso o aplicación del contenido publicado, incluyendo pero no limitado a: daños a equipos, interferencias a otros servicios de radio, sanciones regulatorias o lesiones personales.</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">Separación actividad comercial / on-air</h2>
+    <p>De conformidad con el Artículo 97.113 del Código de Regulaciones Federales de la FCC y la regulación MinTIC Colombia, ningún contenido comercial es transmitido a través de las bandas de radioaficionados. Toda actividad comercial se realiza exclusivamente a través de plataformas digitales fuera del aire.</p>
+  </article>
+</PageLayout>

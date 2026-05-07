@@ -1,0 +1,203 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import Card from '../../components/Card.astro'
+import Newsletter from '../../components/Newsletter.astro'
+import { getCollection } from 'astro:content'
+
+const posts = await getCollection('blog', p =>
+  !p.data.draft && p.data.category === 'Modos Digitales DMR'
+)
+const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+---
+
+<PageLayout
+  title="Modos Digitales DMR — Programar, configurar y operar en BrandMeister"
+  description="Guías completas de DMR en español: programar el Baofeng DM-1702, configurar BrandMeister, entender talkgroups y resolver el error Radio Read Fail."
+  wide={true}
+>
+
+  <!-- Hero del pilar -->
+  <section style="padding-block: 3rem 2.5rem; border-bottom: 1px solid var(--border); max-width: 820px;">
+    <p style="
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ok);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    ">
+      <span style="font-size: 1.2rem; line-height: 1;">◈</span>
+      Pilar 2 de 3
+    </p>
+    <h1 style="font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 1rem; line-height: 1.2;">
+      Modos Digitales DMR
+    </h1>
+    <p style="font-size: 1.05rem; color: var(--fg-soft); line-height: 1.7; max-width: 640px; margin-bottom: 1.5rem;">
+      El 80% de los compradores de radios DMR baratos nunca logran programarlos. No porque
+      sea difícil, sino porque la documentación en español es escasa o directamente incorrecta.
+      Este pilar cubre todo lo que necesitas desde cero: driver, CPS, codeplug, BrandMeister y operación.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      {['Baofeng DM-1702', 'TYT MD-380', 'Anytone 878', 'BrandMeister'].map(tag => (
+        <span style="
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
+          color: var(--fg-soft);
+          border: 1px solid var(--border);
+          padding: 0.15rem 0.5rem;
+          border-radius: 3px;
+        ">{tag}</span>
+      ))}
+    </div>
+  </section>
+
+  <!-- Qué encontrarás aquí -->
+  <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+    <h2 style="
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+      margin-bottom: 1.5rem;
+    ">Temas cubiertos</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+      {[
+        {
+          title: 'Programación del DM-1702',
+          desc: 'Driver CH341, versión correcta del CPS, modo programación, lectura y escritura del codeplug. Con solución del error Radio Read Fail.',
+          icon: '01',
+        },
+        {
+          title: 'BrandMeister explicado',
+          desc: 'Qué son los talkgroups, color codes y time slots. Cómo registrar tu DMR-ID. Cómo encontrar repetidoras activas en Colombia.',
+          icon: '02',
+        },
+        {
+          title: 'Codeplugs para Colombia',
+          desc: 'Cómo construir un codeplug organizado con repetidoras colombianas. Zonas geográficas, escáneo y talkgroups nacionales e internacionales.',
+          icon: '03',
+        },
+        {
+          title: 'Hotspot y operación en casa',
+          desc: 'Pi-Star, MMDVM y cómo acceder a BrandMeister desde casa sin repetidora física. Para zonas sin cobertura de repetidoras DMR.',
+          icon: '04',
+        },
+      ].map(item => (
+        <div style="
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          border-top: 3px solid var(--ok);
+          border-radius: 4px;
+          padding: 1.25rem;
+        ">
+          <p style="
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--ok);
+            margin-bottom: 0.5rem;
+          ">{item.icon}</p>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.4rem;">{item.title}</h3>
+          <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Herramientas relacionadas -->
+  <section style="padding-block: 2rem; border-bottom: 1px solid var(--border);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+      <Card variant="tool" href="/herramientas/generador-codeplug-dmr/">
+        <p style="
+          font-family: var(--font-mono);
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--ok);
+          margin-bottom: 0.4rem;
+        ">Herramienta gratuita</p>
+        <h3 style="font-size: 0.95rem; margin-bottom: 0.3rem;">Generador de Codeplugs DMR</h3>
+        <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">
+          Genera el CSV con repetidoras BrandMeister actualizadas para Colombia, Venezuela, México,
+          Argentina o España. Descarga directa.
+        </p>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ok); margin-top: 0.75rem; margin-bottom: 0;">Generar codeplug →</p>
+      </Card>
+      <Card variant="product" href="/productos/codeplugs-dmr/">
+        <p style="
+          font-family: var(--font-mono);
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--accent);
+          margin-bottom: 0.4rem;
+        ">Producto · $19 USD</p>
+        <h3 style="font-size: 0.95rem; margin-bottom: 0.3rem;">Pack Codeplugs Curados</h3>
+        <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">
+          Codeplugs completos para DM-1702, TYT MD-380 y Anytone 878. Con talkgroups organizados,
+          zonas geográficas y actualizaciones gratuitas 1 año.
+        </p>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-top: 0.75rem; margin-bottom: 0;">Ver pack →</p>
+      </Card>
+    </div>
+  </section>
+
+  <!-- Artículos del pilar -->
+  {sortedPosts.length > 0 ? (
+    <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+      <h2 style="
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--fg-soft);
+        margin-bottom: 1.5rem;
+      ">Artículos</h2>
+      <div style="display: flex; flex-direction: column; gap: 0.85rem; max-width: 720px;">
+        {sortedPosts.map(post => (
+          <Card variant="post" href={`/blog/${post.slug}/`}>
+            <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+              <div>
+                <h3 style="font-size: 0.98rem; font-weight: 600; margin-bottom: 0.3rem; line-height: 1.4; color: var(--fg);">
+                  {post.data.title}
+                </h3>
+                <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.55;">
+                  {post.data.description}
+                </p>
+              </div>
+              <p style="
+                font-family: var(--font-mono);
+                font-size: 0.72rem;
+                color: var(--fg-soft);
+                white-space: nowrap;
+                flex-shrink: 0;
+                margin: 0;
+              ">{post.data.readingTime} min</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </section>
+  ) : (
+    <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+      <p style="color: var(--fg-soft); font-family: var(--font-mono); font-size: 0.85rem;">
+        Primeros artículos en preparación.
+      </p>
+    </section>
+  )}
+
+  <section style="padding-block: 3rem;">
+    <Newsletter variant="section" />
+  </section>
+
+</PageLayout>

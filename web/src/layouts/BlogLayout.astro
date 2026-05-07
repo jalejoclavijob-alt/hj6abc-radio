@@ -1,0 +1,368 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+
+interface Props {
+  title: string
+  description: string
+  pubDate: Date
+  updatedDate?: Date
+  category: string
+  tags: string[]
+  readingTime: number
+  canonical?: string
+  ogImage?: string
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  category,
+  tags,
+  readingTime,
+  canonical,
+  ogImage,
+} = Astro.props
+
+const categorySlug: Record<string, string> = {
+  'HF & Antenas': 'hf-antenas',
+  'Modos Digitales DMR': 'dmr-digital',
+  'VHF & Emergencias': 'vhf-emergencias',
+  'Regulatorio': 'regulatorio',
+  'Equipos': 'equipos',
+}
+
+const categoryColor: Record<string, string> = {
+  'HF & Antenas': 'var(--accent)',
+  'Modos Digitales DMR': 'var(--ok)',
+  'VHF & Emergencias': 'var(--danger)',
+  'Regulatorio': 'var(--fg-soft)',
+  'Equipos': 'var(--fg-soft)',
+}
+
+const dateFormatted = pubDate.toLocaleDateString('es-CO', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+})
+
+const updatedFormatted = updatedDate?.toLocaleDateString('es-CO', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+})
+
+const siteUrl = 'https://hj6abc.com'
+const canonicalUrl = canonical ?? `${siteUrl}${Astro.url.pathname}`
+const categoryUrl = `${siteUrl}/pilares/${categorySlug[category] ?? 'hf-antenas'}/`
+const schemaImage = ogImage?.startsWith('http') ? ogImage : `${siteUrl}${ogImage ?? '/og-default.png'}`
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  inLanguage: 'es-CO',
+  mainEntityOfPage: canonicalUrl,
+  image: schemaImage,
+  author: {
+    '@type': 'Person',
+    name: 'HJ6ABC',
+    url: `${siteUrl}/sobre-hj6abc/`,
+    description: 'Radioaficionado colombiano con experiencia practica en HF, VHF y modos digitales.'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'HJ6ABC radio',
+    url: siteUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}/og-default.png`
+    }
+  },
+  articleSection: category,
+  keywords: tags.join(', ')
+}
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog/` },
+    { '@type': 'ListItem', position: 3, name: category, item: categoryUrl },
+    { '@type': 'ListItem', position: 4, name: title, item: canonicalUrl }
+  ]
+}
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={ogImage}
+  schema={[articleSchema, breadcrumbSchema]}
+>
+  <Header />
+
+  <main style="max-width: 720px; margin-inline: auto; padding: 2.5rem 1.5rem 5rem;">
+
+    <!-- Breadcrumb -->
+    <nav
+      aria-label="Ruta de navegación"
+      style="
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--fg-soft);
+        margin-bottom: 2rem;
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+      "
+    >
+      <a href="/" style="color: var(--fg-soft); text-decoration: none;">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <a href="/blog/" style="color: var(--fg-soft); text-decoration: none;">Blog</a>
+      <span aria-hidden="true">›</span>
+      <a
+        href={`/pilares/${categorySlug[category] ?? 'hf-antenas'}/`}
+        style="color: var(--fg-soft); text-decoration: none;"
+      >{category}</a>
+    </nav>
+
+    <!-- Cabecera del artículo -->
+    <header style="margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+
+      <!-- Categoría -->
+      <p style={`
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: ${categoryColor[category] ?? 'var(--accent)'};
+        margin-bottom: 0.75rem;
+      `}>
+        {category}
+      </p>
+
+      <h1 style="
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        line-height: 1.25;
+        color: var(--fg);
+        margin-bottom: 1rem;
+      ">
+        {title}
+      </h1>
+
+      <p style="
+        font-size: 1.05rem;
+        color: var(--fg-soft);
+        line-height: 1.65;
+        margin-bottom: 1.25rem;
+      ">
+        {description}
+      </p>
+
+      <!-- Meta -->
+      <div style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--fg-soft);
+      ">
+        <span>
+          <time datetime={pubDate.toISOString()}>{dateFormatted}</time>
+          {updatedDate && (
+            <span style="margin-left: 0.5rem;">(actualizado: <time datetime={updatedDate.toISOString()}>{updatedFormatted}</time>)</span>
+          )}
+        </span>
+        <span>· {readingTime} min lectura</span>
+        {tags.length > 0 && (
+          <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+            {tags.map(tag => (
+              <span style="
+                border: 1px solid var(--border);
+                padding: 0.1rem 0.45rem;
+                border-radius: 2px;
+                font-size: 0.7rem;
+              ">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <!-- Cuerpo del artículo -->
+    <article class="prose-blog">
+      <slot />
+    </article>
+
+    <!-- Bio del autor -->
+    <aside style="
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    ">
+      <div style="
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--code-bg);
+        border: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent);
+        flex-shrink: 0;
+      ">
+        HJ6ABC
+      </div>
+      <div>
+        <p style="
+          font-weight: 600;
+          color: var(--fg);
+          margin-bottom: 0.25rem;
+          font-size: 0.95rem;
+        ">
+          Operador HJ6ABC
+        </p>
+        <p style="
+          font-size: 0.85rem;
+          color: var(--fg-soft);
+          line-height: 1.6;
+          margin: 0;
+        ">
+          Radioaficionado colombiano con más de 25 años en HF, VHF y modos digitales.
+          Opero desde Colombia con el Kenwood TS-140S en HF y Baofeng DM-1702 en DMR.
+          Todo lo que publico acá es lo que funciona en la práctica, no lo que dice el manual.
+        </p>
+        <p style="margin-top: 0.5rem; margin-bottom: 0;">
+          <a href="/sobre-hj6abc/" style="
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent);
+            text-decoration: none;
+          ">Ver perfil completo →</a>
+        </p>
+      </div>
+    </aside>
+
+    <!-- Navegación de vuelta al blog -->
+    <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+      <a href="/blog/" style="
+        font-family: var(--font-mono);
+        font-size: 0.83rem;
+        color: var(--fg-soft);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      ">
+        ← Volver al blog
+      </a>
+    </div>
+
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Estilos de tipografía para el contenido markdown */
+  .prose-blog :global(h2) {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--fg);
+  }
+
+  .prose-blog :global(h3) {
+    font-size: 1.15rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--fg);
+  }
+
+  .prose-blog :global(h4) {
+    font-size: 1rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+    color: var(--fg);
+  }
+
+  .prose-blog :global(p) {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--fg);
+    margin-bottom: 1.15em;
+  }
+
+  .prose-blog :global(ul),
+  .prose-blog :global(ol) {
+    padding-left: 1.5rem;
+    margin-bottom: 1.15em;
+  }
+
+  .prose-blog :global(li) {
+    margin-bottom: 0.35em;
+    line-height: 1.7;
+    color: var(--fg);
+  }
+
+  .prose-blog :global(blockquote) {
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1.25rem;
+    background: var(--code-bg);
+    border-radius: 0 4px 4px 0;
+    margin: 1.5rem 0;
+    color: var(--fg-soft);
+  }
+
+  .prose-blog :global(blockquote p) {
+    margin: 0;
+    font-style: italic;
+  }
+
+  .prose-blog :global(a) {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .prose-blog :global(table) {
+    margin: 1.5rem 0;
+    font-size: 0.88rem;
+  }
+
+  .prose-blog :global(hr) {
+    margin: 2.5rem 0;
+    border-color: var(--border);
+  }
+
+  .prose-blog :global(strong) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+</style>

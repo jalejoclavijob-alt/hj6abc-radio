@@ -1,0 +1,49 @@
+---
+interface Props {
+  label: string
+  value: string
+  unit?: string
+  highlight?: boolean
+}
+
+const { label, value, unit, highlight = false } = Astro.props
+---
+
+<div
+  style={`
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) 2fr;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    ${highlight ? 'background: var(--bg-surface); margin-inline: -0.75rem; padding-inline: 0.75rem;' : ''}
+  `}
+>
+  <dt
+    style="
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--fg-soft);
+      letter-spacing: 0.02em;
+      font-weight: 400;
+    "
+  >
+    {label}
+  </dt>
+  <dd
+    style="
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--fg);
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+    "
+  >
+    {value}
+    {unit && <span style="font-size: 0.72rem; font-weight: 400; color: var(--fg-soft);">{unit}</span>}
+  </dd>
+</div>

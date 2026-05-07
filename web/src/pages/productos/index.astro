@@ -1,0 +1,108 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import Card from '../../components/Card.astro'
+
+const products = [
+  {
+    sku: 'SKU001',
+    href: '/productos/codeplugs-dmr/',
+    price: '$19 USD',
+    title: 'Pack Codeplugs DMR Colombia / Latam',
+    desc: 'Codeplugs completos para Baofeng DM-1702, TYT MD-380 y Anytone 878. Repetidoras BrandMeister verificadas en Colombia, Venezuela, México, Argentina y España. Descarga inmediata.',
+    tags: ['DM-1702', 'MD-380', 'Anytone 878', '5 países'],
+    badge: 'Más vendido',
+  },
+  {
+    sku: 'SKU002',
+    href: '/productos/planos-antenas/',
+    price: '$14.99 USD',
+    title: 'Planos de Antenas HF y VHF',
+    desc: '5 planos en PDF A3 imprimible + DXF para CAD. Dipolo multibanda, EFHW 40m, vertical λ/4, Yagi VHF y loop magnética. Con lista de materiales en COP y USD.',
+    tags: ['PDF A3', 'DXF', 'HF + VHF', '5 planos'],
+    badge: null,
+  },
+  {
+    sku: 'SKU003',
+    href: '/productos/guia-mintic/',
+    price: '$24.99 USD',
+    title: 'Guía Examen MinTIC — Ascenso HK',
+    desc: 'La primera guía de estudio seria en español para el examen de ascenso del MinTIC. 120+ páginas + deck Anki de 500 flashcards + 200 preguntas de práctica.',
+    tags: ['Colombia', 'PDF + Anki', '120+ págs'],
+    badge: 'Único en español',
+  },
+  {
+    sku: 'SKU004',
+    href: '/productos/pack-completo/',
+    price: '$49.99 USD',
+    title: 'Pack Completo (Bundle)',
+    desc: 'Los tres productos anteriores en un solo bundle. Ahorro de $9 USD respecto a la compra individual. Para el operador que quiere equiparse completamente.',
+    tags: ['SKU001 + SKU002 + SKU003', 'Mejor valor'],
+    badge: 'Ahorra $9',
+  },
+]
+---
+
+<PageLayout
+  title="Productos — Infoproductos de radioafición técnica en español"
+  description="Infoproductos digitales para radioaficionados hispanohablantes: codeplugs DMR, planos de antenas y guía de estudio MinTIC. Descarga inmediata en USD."
+  wide={true}
+>
+
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border); max-width: 720px;">
+    <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">
+      Infoproductos digitales
+    </p>
+    <h1 style="font-size: clamp(1.5rem, 4vw, 2.2rem); margin-bottom: 0.75rem;">
+      Productos
+    </h1>
+    <p style="font-size: 1rem; color: var(--fg-soft); line-height: 1.7; max-width: 580px; margin: 0;">
+      Archivos digitales de descarga inmediata. Sin hardware, sin envíos. Cada producto
+      resuelve un problema técnico específico que los videos de YouTube no cubren completamente.
+    </p>
+  </section>
+
+  <section style="padding-block: 2.5rem;">
+    <div style="display: flex; flex-direction: column; gap: 1.25rem; max-width: 860px;">
+      {products.map(p => (
+        <Card variant="product" href={p.href}>
+          <div style="display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+                <span style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft);">{p.sku}</span>
+                {p.badge && (
+                  <span style="font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--accent); color: var(--color-graphite); padding: 0.1rem 0.4rem; border-radius: 2px;">{p.badge}</span>
+                )}
+              </div>
+              <h2 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--fg); line-height: 1.3;">{p.title}</h2>
+              <p style="font-size: 0.85rem; color: var(--fg-soft); line-height: 1.65; margin-bottom: 0.75rem;">{p.desc}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                {p.tags.map(t => (
+                  <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--fg-soft); border: 1px solid var(--border); padding: 0.1rem 0.45rem; border-radius: 2px;">{t}</span>
+                ))}
+              </div>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+              <p style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--accent); margin: 0; white-space: nowrap;">{p.price}</p>
+              <p style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ok); margin: 0.25rem 0 0;">Ver producto →</p>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <!-- Consultoría -->
+  <section style="padding-block: 1rem 3rem; max-width: 720px;">
+    <div style="background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 4px; padding: 1.5rem;">
+      <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;">Servicio · $99 USD / hora</p>
+      <h2 style="font-size: 1rem; margin-bottom: 0.4rem;">Consultoría 1:1 — Diagnóstico de Estación</h2>
+      <p style="font-size: 0.88rem; color: var(--fg-soft); line-height: 1.65; margin-bottom: 0.75rem;">
+        Sesión de 60 minutos por videollamada. SWR que no baja, ruido de RF en el shack,
+        diseño de estación en espacio reducido, configuración de software DMR.
+        Máximo 4 sesiones por mes.
+      </p>
+      <a href="/contacto/" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); text-decoration: none;">Consultar disponibilidad →</a>
+    </div>
+  </section>
+
+</PageLayout>

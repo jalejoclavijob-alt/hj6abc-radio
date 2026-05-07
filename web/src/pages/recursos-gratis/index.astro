@@ -1,0 +1,172 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import Newsletter from '../../components/Newsletter.astro'
+---
+
+<PageLayout
+  title="Tabla de Frecuencias DMR Colombia — Descarga Gratis"
+  description="Descarga gratis la tabla de 140+ repetidoras BrandMeister activas en Colombia, organizadas por zona geográfica con talkgroups, color codes y time slots."
+>
+
+  <!-- Hero -->
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border); max-width: 640px;">
+    <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">
+      Recurso gratuito · DMR Colombia
+    </p>
+    <h1 style="font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 0.75rem; line-height: 1.25;">
+      Tabla de Frecuencias DMR Colombia
+    </h1>
+    <p style="font-size: 1rem; color: var(--fg-soft); line-height: 1.7; margin: 0;">
+      140+ repetidoras BrandMeister activas, organizadas por zona geográfica.
+      Lista para usar en el CPS de tu radio — sin tener que buscar canal por canal en brandmeister.network.
+    </p>
+  </section>
+
+  <!-- Qué incluye -->
+  <section style="padding-block: 2rem 1.5rem; border-bottom: 1px solid var(--border); max-width: 640px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1rem;">
+      Qué recibes
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+
+      <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <span style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); flex-shrink: 0; margin-top: 0.1rem;">→</span>
+        <div>
+          <p style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; color: var(--fg);">Tabla PDF imprimible (A4)</p>
+          <p style="font-size: 0.84rem; color: var(--fg-soft); line-height: 1.6; margin: 0;">
+            Repetidoras ordenadas por zona: Bogotá, Medellín, Cali, Costa Atlántica, Eje Cafetero, Llanos y Sur. Columnas: nombre, frecuencia RX/TX, color code, time slot, talkgroup activo.
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <span style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); flex-shrink: 0; margin-top: 0.1rem;">→</span>
+        <div>
+          <p style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; color: var(--fg);">Hoja de cálculo CSV</p>
+          <p style="font-size: 0.84rem; color: var(--fg-soft); line-height: 1.6; margin: 0;">
+            Misma información en formato .csv listo para importar directamente en el CPS del Baofeng DM-1702, TYT MD-380 o Anytone 878.
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <span style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); flex-shrink: 0; margin-top: 0.1rem;">→</span>
+        <div>
+          <p style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; color: var(--fg);">Talkgroups esenciales para Colombia</p>
+          <p style="font-size: 0.84rem; color: var(--fg-soft); line-height: 1.6; margin: 0;">
+            TG-732 (nacional), TG-7320 (regional), TG-113 (hispano mundial), TG-21413 (ORCA emergencias) y más, con descripción de uso en español.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Preview de la tabla -->
+  <section style="padding-block: 1.5rem 2rem; border-bottom: 1px solid var(--border); max-width: 640px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 0.9rem;">
+      Vista previa (muestra)
+    </p>
+    <div style="overflow-x: auto; border: 1px solid var(--border); border-radius: 4px;">
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.72rem; min-width: 520px;">
+        <thead>
+          <tr style="background: var(--bg-surface); border-bottom: 1px solid var(--border);">
+            <th style="text-align: left; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Zona</th>
+            <th style="text-align: left; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Nombre</th>
+            <th style="text-align: right; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">RX MHz</th>
+            <th style="text-align: right; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">TX MHz</th>
+            <th style="text-align: center; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">CC</th>
+            <th style="text-align: center; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">TS</th>
+            <th style="text-align: left; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">TG Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ['BOG', 'REP-BOG-440', '440.200', '445.200', '1', '2', 'TG-732'],
+            ['BOG', 'REP-BOG-UNI', '438.550', '443.550', '2', '1', 'TG-732'],
+            ['MED', 'REP-MED-440', '440.500', '445.500', '1', '2', 'TG-732'],
+            ['CAL', 'REP-CAL-438', '438.800', '443.800', '3', '2', 'TG-732'],
+            ['BGA', 'REP-BGA-440', '440.100', '445.100', '1', '1', 'TG-732'],
+            ['…', '+ 135 más en la tabla completa', '—', '—', '—', '—', '—'],
+          ].map((row, i) => (
+            <tr style={`border-bottom: 1px solid var(--border); ${i === 5 ? 'color: var(--fg-soft); font-style: italic;' : ''}`}>
+              {row.map((cell, j) => (
+                <td style={`padding: 0.45rem 0.75rem; color: ${i === 5 ? 'var(--fg-soft)' : j === 0 ? 'var(--accent)' : 'var(--fg)'}; text-align: ${j >= 2 && j <= 5 ? 'center' : 'left'};`}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size: 0.75rem; color: var(--fg-soft); margin-top: 0.5rem; font-family: var(--font-mono);">
+      Muestra parcial. La tabla completa incluye 140+ repetidoras verificadas en BrandMeister.
+    </p>
+  </section>
+
+  <!-- Formulario de captura — la sección principal -->
+  <section style="padding-block: 2rem 1.5rem; border-bottom: 1px solid var(--border); max-width: 580px;">
+    <Newsletter
+      variant="inline"
+      headline="Recíbela gratis por email"
+      description="Ingresa tu correo y te enviamos la tabla en PDF y CSV al instante. Sin spam — solo contenido técnico de radioafición cuando lo publique."
+    />
+  </section>
+
+  <!-- Para quién es -->
+  <section style="padding-block: 1.75rem 1.5rem; border-bottom: 1px solid var(--border); max-width: 640px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 0.9rem;">
+      Para quién es útil
+    </p>
+    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+      {[
+        'Tienes un Baofeng DM-1702, TYT MD-380 o Anytone 878 y quieres programarlo con repetidoras colombianas reales',
+        'Ya tienes codeplug pero quieres verificar si las frecuencias están actualizadas',
+        'Estás construyendo tu primer codeplug desde cero y quieres una base sólida',
+        'Eres técnico o Elmer y quieres una referencia rápida imprimible para el shack',
+      ].map(item => (
+        <p style="font-size: 0.88rem; color: var(--fg-soft); line-height: 1.6; margin: 0; padding-left: 1rem; border-left: 2px solid var(--border);">
+          {item}
+        </p>
+      ))}
+    </div>
+  </section>
+
+  <!-- Recursos relacionados -->
+  <section style="padding-block: 1.75rem 3rem; max-width: 640px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1rem;">
+      Recursos relacionados
+    </p>
+    <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+      <a href="/herramientas/generador-codeplug-dmr/" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 3px; text-decoration: none; color: var(--fg);">
+        <span>
+          <span style="font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--ok); display: block; margin-bottom: 0.15rem;">Herramienta gratuita</span>
+          <span style="font-size: 0.88rem;">Generador de Codeplugs DMR</span>
+        </span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ok);">→</span>
+      </a>
+      <a href="/blog/codeplug-baofeng-dm-1702-colombia/" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 3px; text-decoration: none; color: var(--fg);">
+        <span>
+          <span style="font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--fg-soft); display: block; margin-bottom: 0.15rem;">Guía · Modos Digitales DMR</span>
+          <span style="font-size: 0.88rem;">Codeplug para Baofeng DM-1702 en Colombia</span>
+        </span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">→</span>
+      </a>
+      <a href="/blog/programar-baofeng-dm-1702-windows-11/" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 3px; text-decoration: none; color: var(--fg);">
+        <span>
+          <span style="font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--fg-soft); display: block; margin-bottom: 0.15rem;">Guía · Modos Digitales DMR</span>
+          <span style="font-size: 0.88rem;">Cómo programar el Baofeng DM-1702 en Windows 11</span>
+        </span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">→</span>
+      </a>
+      <a href="/productos/codeplugs-dmr/" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 3px; text-decoration: none; color: var(--fg);">
+        <span>
+          <span style="font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.15rem;">Producto · $19 USD</span>
+          <span style="font-size: 0.88rem;">Pack Codeplugs DMR Colombia / Latam — versión completa</span>
+        </span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">→</span>
+      </a>
+    </div>
+  </section>
+
+</PageLayout>

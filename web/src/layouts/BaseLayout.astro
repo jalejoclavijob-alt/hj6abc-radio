@@ -1,0 +1,93 @@
+---
+import '../styles/global.css'
+import { SEO } from 'astro-seo'
+
+interface Props {
+  title: string
+  description: string
+  canonical?: string
+  ogImage?: string
+  noindex?: boolean
+  schema?: Record<string, unknown> | Record<string, unknown>[]
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = '/og-default.png',
+  noindex = false,
+  schema
+} = Astro.props
+
+const siteUrl = 'https://hj6abc.com'
+const fullTitle = title === 'HJ6ABC · radio' ? title : `${title} | HJ6ABC · radio`
+const canonicalUrl = canonical ?? `${siteUrl}${Astro.url.pathname}`
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`
+const schemas = Array.isArray(schema) ? schema : schema ? [schema] : []
+---
+
+<!doctype html>
+<html lang="es" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Inicialización del tema ANTES del primer paint — evita FOUC -->
+    <script is:inline>
+      ;(function () {
+        var saved = localStorage.getItem('theme')
+        var preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'
+        var theme = saved || preferred
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
+
+    <SEO
+      title={fullTitle}
+      description={description}
+      canonical={canonicalUrl}
+      noindex={noindex}
+      openGraph={{
+        basic: {
+          title: fullTitle,
+          type: 'website',
+          image: ogImageUrl,
+          url: canonicalUrl
+        },
+        optional: {
+          description,
+          locale: 'es_CO',
+          siteName: 'HJ6ABC · radio'
+        }
+      }}
+      twitter={{
+        creator: '@hj6abc',
+        card: 'summary_large_image'
+      }}
+      extend={{
+        link: [
+          { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+          { rel: 'alternate', hreflang: 'es', href: `${siteUrl}${Astro.url.pathname}` }
+        ],
+        meta: [
+          { name: 'theme-color', content: '#D97706' }
+        ]
+      }}
+    />
+
+    {schemas.map(item => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+
+    <!-- Analytics: Plausible (privacy-first) -->
+    <!-- <script defer data-domain="hj6abc.com" src="https://plausible.io/js/script.js"></script> -->
+
+    <!-- Analytics: Google Analytics 4 -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

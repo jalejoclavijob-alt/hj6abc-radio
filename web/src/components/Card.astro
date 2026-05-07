@@ -1,0 +1,91 @@
+---
+interface Props {
+  variant?: 'default' | 'tool' | 'product' | 'post'
+  href?: string
+  tag?: string
+  class?: string
+}
+
+const {
+  variant = 'default',
+  href,
+  tag,
+  class: className = ''
+} = Astro.props
+
+// Las cards no usan sombra — borde sólido 1px según el design system
+const baseStyle = `
+  display: block;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  transition: border-color 0.15s;
+  position: relative;
+  ${href ? 'text-decoration: none; color: inherit;' : ''}
+`
+
+const variantAccent: Record<string, string> = {
+  default: '',
+  tool: 'border-top: 3px solid var(--ok);',
+  product: 'border-top: 3px solid var(--accent);',
+  post: ''
+}
+
+const finalStyle = baseStyle + variantAccent[variant]
+
+const Tag = href ? 'a' : 'div'
+---
+
+{href ? (
+  <a
+    href={href}
+    style={finalStyle}
+    class={`card card--${variant} ${className}`}
+    data-variant={variant}
+  >
+    {tag && (
+      <span
+        style="
+          font-family: var(--font-mono);
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--fg-soft);
+          display: block;
+          margin-bottom: 0.6rem;
+        "
+      >{tag}</span>
+    )}
+    <slot />
+  </a>
+) : (
+  <div
+    style={finalStyle}
+    class={`card card--${variant} ${className}`}
+    data-variant={variant}
+  >
+    {tag && (
+      <span
+        style="
+          font-family: var(--font-mono);
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--fg-soft);
+          display: block;
+          margin-bottom: 0.6rem;
+        "
+      >{tag}</span>
+    )}
+    <slot />
+  </div>
+)}
+
+<style>
+  a.card:hover {
+    border-color: var(--accent) !important;
+  }
+</style>

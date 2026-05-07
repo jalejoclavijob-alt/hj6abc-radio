@@ -1,0 +1,226 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+---
+
+<PageLayout
+  title="Sobre HJ6ABC — Operador, Elmer y Productor de Contenido"
+  description="La historia del operador HJ6ABC: 25+ años en las bandas, equipo real, tres verticales técnicas y un objetivo claro — contenido de radioafición técnico en español que no existe en ningún otro lugar."
+  canonical="https://hj6abc.com/sobre-hj6abc/"
+  noindex={true}
+>
+
+  <!-- Hero -->
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border); max-width: 720px;">
+    <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 0.75rem;">
+      Sobre el operador
+    </p>
+    <h1 style="font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 0.75rem; line-height: 1.25;">
+      HJ6ABC — Radioaficionado, Elmer, Productor
+    </h1>
+    <p style="font-size: 1rem; color: var(--fg-soft); line-height: 1.7; margin: 0; max-width: 620px;">
+      Categoría HJ activa. Más de 25 años en las bandas desde Colombia.
+      Este sitio existe porque el contenido técnico de radioafición en español que necesitaba
+      cuando empecé no existía — y todavía escasea.
+    </p>
+  </section>
+
+  <!-- Foto amplia del shack -->
+  <section style="padding-block: 2rem 0; max-width: 860px;">
+    <div style="border-radius: 4px; overflow: hidden; border: 1px solid var(--border);">
+      <img
+        src="/images/shack-estacion.jpg"
+        alt="Estación completa de HJ6ABC — Kenwood TS-140S en primer plano con el puesto de computadora al fondo"
+        width="860"
+        height="480"
+        loading="lazy"
+        decoding="async"
+        style="width: 100%; height: auto; display: block; object-fit: cover;"
+      />
+    </div>
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--fg-soft); margin-top: 0.6rem; margin-bottom: 0;">
+      La estación de HJ6ABC — Kenwood TS-140S (HF), Motorola PRO5100 (VHF/UHF), estación digital y computadora i5 de producción.
+    </p>
+  </section>
+
+  <!-- Historia -->
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border); max-width: 680px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1rem;">
+      El operador
+    </p>
+
+    <div style="font-size: 0.92rem; color: var(--fg-soft); line-height: 1.8; display: flex; flex-direction: column; gap: 1rem;">
+      <p>
+        Obtuve mi licencia hace más de 25 años. Empecé como la mayoría: con un handheld VHF,
+        mucha curiosidad y poco presupuesto. Lo que no tenía entonces era contenido técnico
+        serio en español — los manuales eran en inglés, los foros fragmentados, y los "tutoriales"
+        locales rara vez llegaban al nivel técnico que yo necesitaba.
+      </p>
+      <p>
+        Con el tiempo fui construyendo la estación de a poco. El Kenwood TS-140S llegó hace
+        años como una apuesta de segunda mano — sigue siendo el corazón de la operación HF.
+        El Motorola PRO5100 vino de un surplus industrial y lo adapté para las bandas de
+        aficionado. Los radios DMR los fui sumando cuando BrandMeister empezó a crecer
+        en Colombia y la región.
+      </p>
+      <p>
+        Este sitio es, básicamente, el contenido que yo hubiera querido encontrar cuando
+        empecé. Sin hype, sin promesas de "DX fácil con $10 USD", sin atajos que no funcionan.
+        Radioafición real, explicada como lo haría cualquier Elmer que se respeta.
+      </p>
+    </div>
+  </section>
+
+  <!-- El equipo del shack -->
+  <section style="padding-block: 2rem 2rem; border-bottom: 1px solid var(--border); max-width: 860px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1.25rem;">
+      El shack real
+    </p>
+
+    <!-- Foto close-up de equipos -->
+    <div style="border-radius: 4px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 1.5rem;">
+      <img
+        src="/images/shack-equipos.jpg"
+        alt="Inventario de equipos del shack de HJ6ABC — Kenwood TS-140S, Motorola PRO5100, radios portátiles Motorola, Baofeng DM-1702 y Yaesu"
+        width="860"
+        height="680"
+        loading="lazy"
+        decoding="async"
+        style="width: 100%; height: auto; display: block; object-fit: cover;"
+      />
+    </div>
+
+    <!-- Inventario en tabla -->
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.78rem;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <th style="text-align: left; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Equipo</th>
+            <th style="text-align: left; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Modo</th>
+            <th style="text-align: left; padding: 0.5rem 0.75rem; color: var(--fg-soft); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Uso principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            { eq: 'Kenwood TS-140S', modo: 'HF SSB/CW/AM', uso: 'DX en HF — el corazón de la estación', color: 'var(--accent)' },
+            { eq: 'Motorola PRO5100', modo: 'VHF/UHF FM', uso: 'Operación local, repetidoras, EmComm', color: 'var(--ok)' },
+            { eq: 'Yaesu FT-2980', modo: 'VHF FM móvil', uso: 'Monitoreo de bandas VHF', color: 'var(--ok)' },
+            { eq: 'Baofeng DM-1702', modo: 'DMR + Analógico', uso: 'BrandMeister, talkgroups Colombia', color: 'var(--fg-soft)' },
+            { eq: 'Motorola portátiles ×3', modo: 'VHF/UHF FM', uso: 'Operaciones de campo, EmComm', color: 'var(--ok)' },
+            { eq: 'Kenwood TH-series', modo: 'VHF/UHF FM', uso: 'Handheld de respaldo', color: 'var(--fg-soft)' },
+            { eq: 'Radtel RT-490', modo: 'Multi-banda', uso: 'Exploración de frecuencias', color: 'var(--fg-soft)' },
+          ].map((row) => (
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style={`padding: 0.5rem 0.75rem; color: ${row.color}; font-weight: 600;`}>{row.eq}</td>
+              <td style="padding: 0.5rem 0.75rem; color: var(--fg);">{row.modo}</td>
+              <td style="padding: 0.5rem 0.75rem; color: var(--fg-soft);">{row.uso}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Los tres pilares -->
+  <section style="padding-block: 2rem 2rem; border-bottom: 1px solid var(--border); max-width: 720px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1.25rem;">
+      Qué cubro en este sitio
+    </p>
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+
+      <div style="padding: 1rem 1.1rem; background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 3px;">
+        <p style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; letter-spacing: 0.05em;">HF y Antenas Caseras</p>
+        <p style="font-size: 0.88rem; color: var(--fg-soft); line-height: 1.65; margin: 0;">
+          Construcción práctica de dipolos, end-fed y verticals. Medición de SWR con instrumentos básicos.
+          Operación DX real con el TS-140S — sin analizador de espectro, sin sintonizador automático.
+          La física detrás de la antena, no solo las fórmulas.
+        </p>
+      </div>
+
+      <div style="padding: 1rem 1.1rem; background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--ok); border-radius: 3px;">
+        <p style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--ok); margin-bottom: 0.3rem; letter-spacing: 0.05em;">Modos Digitales DMR</p>
+        <p style="font-size: 0.88rem; color: var(--fg-soft); line-height: 1.65; margin: 0;">
+          El problema más frecuente del nicho: compras el Baofeng DM-1702 y no puedes programarlo.
+          Guías paso a paso, codeplugs para Colombia y Latam, BrandMeister explicado en español.
+          Sin misterios, sin ingredientes secretos.
+        </p>
+      </div>
+
+      <div style="padding: 1rem 1.1rem; background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--danger); border-radius: 3px;">
+        <p style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--danger); margin-bottom: 0.3rem; letter-spacing: 0.05em;">VHF y Comunicaciones de Emergencia</p>
+        <p style="font-size: 0.88rem; color: var(--fg-soft); line-height: 1.65; margin: 0;">
+          Cómo adaptar radios comerciales (Motorola PRO5100) para radioafición y EmComm.
+          Go-boxes, operación autónoma solar, planes de comunicación para comunidades.
+          Preparación real, no fantasía de supervivencia.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Indicativo y datos técnicos -->
+  <section style="padding-block: 2rem 1.5rem; border-bottom: 1px solid var(--border); max-width: 680px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1rem;">
+      Datos del operador
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+      {[
+        { label: 'Indicativo', val: 'HJ6ABC', note: 'Categoría HJ — Colombia' },
+        { label: 'Años en las bandas', val: '+25', note: 'HF, VHF/UHF, Modos digitales' },
+        { label: 'QTH', val: 'Colombia', note: 'Operación local y DX' },
+        { label: 'QRZ.com', val: 'qrz.com/db/HJ6ABC', note: 'QSL directo', link: 'https://www.qrz.com/db/HJ6ABC' },
+      ].map(item => (
+        <div style="padding: 0.85rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 3px;">
+          <p style="font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-soft); margin-bottom: 0.25rem;">{item.label}</p>
+          {item.link
+            ? <a href={item.link} target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--accent); display: block; margin-bottom: 0.15rem; text-decoration: none;">{item.val}</a>
+            : <p style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--fg); margin-bottom: 0.15rem;">{item.val}</p>
+          }
+          <p style="font-size: 0.75rem; color: var(--fg-soft); margin: 0; font-family: var(--font-mono);">{item.note}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section style="padding-block: 2rem 3.5rem; max-width: 620px;">
+    <p style="font-size: 0.92rem; color: var(--fg-soft); line-height: 1.7; margin-bottom: 1.5rem;">
+      Si tienes una pregunta técnica, un proyecto de antena, o simplemente quieres hacer
+      un QSO digital con alguien en Colombia — esta es la dirección correcta.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a
+        href="/recursos-gratis/"
+        style="
+          background: var(--accent);
+          color: var(--color-graphite);
+          font-family: var(--font-mono);
+          font-weight: 700;
+          font-size: 0.85rem;
+          text-decoration: none;
+          padding: 0.6rem 1.3rem;
+          border-radius: 3px;
+          border-bottom: 2px solid var(--accent-deep);
+          display: inline-block;
+        "
+      >
+        Descargar tabla DMR gratis →
+      </a>
+      <a
+        href="/contacto/"
+        style="
+          color: var(--fg);
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
+          text-decoration: none;
+          padding: 0.6rem 1rem;
+          border: 1px solid var(--border);
+          border-radius: 3px;
+          display: inline-block;
+        "
+      >
+        Escribir a HJ6ABC
+      </a>
+    </div>
+  </section>
+
+</PageLayout>

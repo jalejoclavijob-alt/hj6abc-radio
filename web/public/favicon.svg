@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Fondo grafito -->
+  <rect width="32" height="32" rx="4" fill="#2B2A28"/>
+  <!-- Letras HJ en mono amber -->
+  <text x="4" y="21" font-family="'Courier New', monospace" font-weight="700" font-size="13" fill="#D97706" letter-spacing="0">HJ</text>
+  <!-- Punto morse amber -->
+  <circle cx="27" cy="22" r="2" fill="#D97706"/>
+</svg>

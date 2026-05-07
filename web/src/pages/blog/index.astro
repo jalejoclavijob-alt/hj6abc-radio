@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content'
+import PageLayout from '../../layouts/PageLayout.astro'
+import Card from '../../components/Card.astro'
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft)
+const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+
+const categories = ['HF & Antenas', 'Modos Digitales DMR', 'VHF & Emergencias', 'Regulatorio', 'Equipos'] as const
+
+const categoryColor: Record<string, string> = {
+  'HF & Antenas': 'var(--accent)',
+  'Modos Digitales DMR': 'var(--ok)',
+  'VHF & Emergencias': 'var(--danger)',
+  'Regulatorio': 'var(--fg-soft)',
+  'Equipos': 'var(--fg-soft)',
+}
+---
+
+<PageLayout
+  title="Blog — Radioafición técnica en español"
+  description="Guías técnicas de radioafición en español: antenas HF, programación DMR, comunicaciones de emergencia y regulatorio colombiano. Sin relleno, sin hype."
+  wide={true}
+>
+
+  <!-- Cabecera -->
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border); max-width: 720px;">
+    <p style="
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+      margin-bottom: 0.75rem;
+    ">
+      Blog técnico
+    </p>
+    <h1 style="font-size: clamp(1.5rem, 4vw, 2.2rem); margin-bottom: 0.75rem; color: var(--fg);">
+      Radioafición técnica en español
+    </h1>
+    <p style="font-size: 1rem; color: var(--fg-soft); line-height: 1.7; max-width: 600px; margin: 0;">
+      Guías paso a paso, soluciones de problemas reales y teoría aplicada.
+      Sin manuales en inglés, sin experimentos a ciegas.
+    </p>
+  </section>
+
+  <!-- Filtros por categoría (visual, sin JS por ahora) -->
+  <section style="padding-block: 1.5rem; border-bottom: 1px solid var(--border);">
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+      <span style="
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--fg-soft);
+        margin-right: 0.25rem;
+      ">Filtrar:</span>
+      {categories.map(cat => {
+        const count = posts.filter(p => p.data.category === cat).length
+        if (count === 0) return null
+        return (
+          <span style={`
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 0.25rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: ${categoryColor[cat]};
+            background: var(--bg-surface);
+          `}>
+            {cat} ({count})
+          </span>
+        )
+      })}
+    </div>
+  </section>
+
+  <!-- Lista de posts -->
+  <section style="padding-block: 2.5rem;">
+    <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 860px;">
+      {posts.map(post => (
+        <Card variant="post" href={`/blog/${post.slug}/`}>
+          <div style="display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start;">
+            <div>
+              <p style={`
+                font-family: var(--font-mono);
+                font-size: 0.7rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: ${categoryColor[post.data.category]};
+                margin-bottom: 0.4rem;
+              `}>
+                {post.data.category}
+              </p>
+              <h2 style="
+                font-family: var(--font-body);
+                font-size: 1.05rem;
+                font-weight: 600;
+                line-height: 1.4;
+                color: var(--fg);
+                margin-bottom: 0.4rem;
+              ">
+                {post.data.title}
+              </h2>
+              <p style="
+                font-size: 0.88rem;
+                color: var(--fg-soft);
+                line-height: 1.6;
+                margin: 0;
+              ">
+                {post.data.description}
+              </p>
+            </div>
+            <div style="
+              text-align: right;
+              font-family: var(--font-mono);
+              font-size: 0.72rem;
+              color: var(--fg-soft);
+              white-space: nowrap;
+              flex-shrink: 0;
+            ">
+              <p style="margin: 0;">
+                {post.data.pubDate.toLocaleDateString('es-CO', { month: 'short', day: 'numeric', year: 'numeric' })}
+              </p>
+              <p style="margin: 0.25rem 0 0;">{post.data.readingTime} min</p>
+            </div>
+          </div>
+          {post.data.featured && (
+            <span style="
+              display: inline-block;
+              margin-top: 0.75rem;
+              font-family: var(--font-mono);
+              font-size: 0.68rem;
+              font-weight: 700;
+              letter-spacing: 0.06em;
+              text-transform: uppercase;
+              color: var(--accent);
+              border: 1px solid var(--accent);
+              padding: 0.1rem 0.4rem;
+              border-radius: 2px;
+            ">
+              Destacado
+            </span>
+          )}
+        </Card>
+      ))}
+    </div>
+  </section>
+
+</PageLayout>

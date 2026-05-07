@@ -1,0 +1,313 @@
+---
+import PageLayout from '../layouts/PageLayout.astro'
+import Callout from '../components/Callout.astro'
+import SpecRow from '../components/SpecRow.astro'
+---
+
+<PageLayout
+  title="Sobre HJ6ABC — Quién está detrás del micrófono"
+  description="Operador con más de 25 años en las bandas. Soy HJ6ABC, radioaficionado colombiano especializado en HF, DMR digital y comunicaciones de emergencia."
+>
+
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb" style="margin-bottom: 2rem;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--fg-soft);">
+      <a href="/" style="color: var(--fg-soft); text-decoration: none;">Inicio</a>
+      <span aria-hidden="true" style="margin-inline: 0.5rem;">›</span>
+      <span aria-current="page">Sobre HJ6ABC</span>
+    </p>
+  </nav>
+
+  <!-- Encabezado -->
+  <header style="margin-bottom: 3rem;">
+    <p
+      style="
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--fg-soft);
+        margin-bottom: 0.75rem;
+      "
+    >
+      Sobre el operador
+    </p>
+    <h1 style="margin-bottom: 1.25rem;">
+      Soy HJ6ABC — radioaficionado colombiano<br />
+      con <span style="color: var(--accent);">más de 25 años en las bandas</span>
+    </h1>
+    <p style="font-size: 1.05rem; color: var(--fg-soft); max-width: 600px; line-height: 1.7; margin: 0;">
+      No soy un youtuber que aprendió radio para hacer contenido.
+      Soy un operador que empezó a hacer contenido porque no existía,
+      en español, el tipo de guía técnica que yo hubiera necesitado.
+    </p>
+  </header>
+
+  <!-- Foto placeholder + bio horizontal -->
+  <div
+    style="
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+      align-items: start;
+    "
+  >
+    <!-- FOTO — placeholder hasta que lleguen las fotos -->
+    <div>
+      <div
+        style="
+          width: 200px;
+          height: 200px;
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          border-radius: 4px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+        "
+        aria-label="Foto del operador HJ6ABC — próximamente"
+        role="img"
+      >
+        <span style="font-family: var(--font-mono); font-size: 2rem; color: var(--border);">◎</span>
+        <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--fg-soft); letter-spacing: 0.04em;">FOTO HJ6ABC</span>
+      </div>
+      <p style="font-size: 0.72rem; color: var(--fg-soft); margin-top: 0.5rem; font-style: italic;">
+        B/N · En el shack con el Kenwood TS-140S
+      </p>
+    </div>
+
+    <!-- Bio -->
+    <div>
+      <p style="line-height: 1.75; margin-bottom: 1.25rem;">
+        Empecé en radio en los años noventa, cuando conseguir información técnica en español
+        significaba esperar semanas a que llegara el ARRL Handbook por correo. Aprendí a
+        la fuerza: midiendo, quemando transistores, levantando antenas que no funcionaban
+        hasta entender <em>por qué</em> no funcionaban.
+      </p>
+      <p style="line-height: 1.75; margin-bottom: 1.25rem;">
+        Hoy tengo indicativo activo <strong class="callsign">HJ6ABC</strong> y opero
+        regularmente en HF con un Kenwood TS-140S restaurado, en DMR con el Baofeng DM-1702
+        y en VHF con un Motorola PRO 5100 adaptado para las bandas de aficionado.
+        Son equipos "de batalla" — no el mejor gear del mercado, sino el que me enseñó más.
+      </p>
+      <p style="line-height: 1.75;">
+        Estoy en proceso de ascenso a la categoría <strong class="callsign">HK</strong>.
+        Este sitio documenta ese camino: las antenas que construyo, los errores que cometo
+        y todo lo que voy aprendiendo en el proceso. Si algo te sirve, perfecto.
+        Para eso está.
+      </p>
+    </div>
+  </div>
+
+  <!-- Estación -->
+  <section style="margin-bottom: 3rem;">
+    <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem;">Mi estación</h2>
+
+    <!-- Foto de la estación placeholder -->
+    <div
+      style="
+        width: 100%;
+        height: 240px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      "
+      aria-label="Foto de la estación — próximamente"
+      role="img"
+    >
+      <span style="font-family: var(--font-mono); font-size: 2rem; color: var(--border);">▭</span>
+      <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--fg-soft); letter-spacing: 0.04em;">FOTO ESTACIÓN · PRÓXIMAMENTE</span>
+    </div>
+
+    <p style="color: var(--fg-soft); margin-bottom: 2rem; line-height: 1.7;">
+      Opero desde un shack pequeño. No tengo la estación perfecta — tengo la estación
+      que me enseña. Cada equipo tiene historia y tiene cicatrices.
+    </p>
+
+    <!-- Especificaciones del equipo -->
+    <h3 style="font-size: 1rem; font-family: var(--font-mono); letter-spacing: 0.03em; margin-bottom: 1rem; color: var(--fg-soft); text-transform: uppercase; font-size: 0.78rem;">
+      Inventario de equipos
+    </h3>
+
+    <dl style="margin: 0;">
+      <SpecRow
+        label="HF Transceptor"
+        value="Kenwood TS-140S"
+        unit="100W, 160m–10m, SSB/CW/AM/FM"
+        highlight
+      />
+      <SpecRow
+        label="Radio DMR portátil"
+        value="Baofeng DM-1702"
+        unit="Tier I/II, 5W, UHF/VHF"
+      />
+      <SpecRow
+        label="Radio VHF/UHF"
+        value="Motorola PRO 5100"
+        unit="25W, adaptado para bandas de aficionado"
+        highlight
+      />
+      <SpecRow
+        label="Antena HF principal"
+        value="Dipolo multibanda 40/20m"
+        unit="Casera, altura: 9m"
+      />
+      <SpecRow
+        label="Coaxial"
+        value="RG-213"
+        unit="15m de línea, conector PL-259"
+        highlight
+      />
+      <SpecRow
+        label="Medidor SWR"
+        value="Daiwa CN-801"
+        unit="1.8–200 MHz"
+      />
+      <SpecRow
+        label="PC del shack"
+        value="i5 / 24GB RAM"
+        unit="Windows 11, para operaciones digitales y producción"
+        highlight
+      />
+    </dl>
+  </section>
+
+  <!-- Por qué este sitio -->
+  <section style="margin-bottom: 3rem;">
+    <h2 style="font-size: 1.3rem; margin-bottom: 1.25rem;">Por qué existe este sitio</h2>
+
+    <p style="line-height: 1.75; margin-bottom: 1.25rem;">
+      Cuando busqué en Google <em>"cómo programar Baofeng DM-1702"</em>, encontré un video
+      en inglés, un foro con respuestas de 2015 y varios "revisa el manual" sin más.
+      El manual estaba en inglés. El foro también.
+    </p>
+
+    <p style="line-height: 1.75; margin-bottom: 1.25rem;">
+      Hay cientos de miles de radioaficionados hispanohablantes. Todos pasamos por los mismos
+      problemas: el error "Radio Read Fail", el SWR que no baja, el examen MinTIC que nadie
+      explica bien. El contenido técnico de calidad en español simplemente no existe
+      al nivel que debería.
+    </p>
+
+    <p style="line-height: 1.75; margin-bottom: 1.25rem;">
+      Este sitio no es un curso ni una academia. Es documentación viva: lo que aprendí,
+      cómo lo apliqué, herramientas que construí para resolver mis propios problemas
+      y que ahora están disponibles para quien las necesite.
+    </p>
+
+    <Callout type="info" title="Filosofía operativa">
+      <p style="margin: 0;">
+        Toda actividad comercial — infoproductos, consultoría, membresía —
+        ocurre fuera del aire, en plataformas digitales.
+        En las bandas de radioafición solo se opera conforme al reglamento.
+        Es la regla de oro de este espacio. Siempre.
+      </p>
+    </Callout>
+  </section>
+
+  <!-- Donde encontrarme -->
+  <section style="margin-bottom: 3rem;">
+    <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem;">Dónde encontrarme</h2>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      "
+    >
+      {[
+        { label: 'QRZ.com', desc: 'Perfil del indicativo HJ6ABC', href: 'https://www.qrz.com/db/HJ6ABC', ext: true },
+        { label: 'YouTube', desc: 'Videos técnicos y demostraciones', href: '/sobre-hj6abc/#youtube', ext: false },
+        { label: 'Discord', desc: 'Comunidad de miembros activos', href: '/comunidad/', ext: false },
+        { label: 'Contacto directo', desc: 'Para prensa, colaboraciones o bugs', href: '/contacto/', ext: false }
+      ].map(link => (
+        <a
+          href={link.href}
+          style="
+            display: block;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 1.1rem 1.25rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: border-color 0.15s;
+          "
+          {...(link.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          <p style="font-weight: 600; color: var(--fg); margin-bottom: 0.25rem; font-size: 0.9rem;">
+            {link.label} {link.ext && <span aria-label="abre en nueva pestaña" style="font-size: 0.7em; opacity: 0.6;">↗</span>}
+          </p>
+          <p style="font-size: 0.8rem; color: var(--fg-soft); margin: 0;">{link.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section
+    style="
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 1.75rem 2rem;
+      border-radius: 0 4px 4px 0;
+    "
+  >
+    <h2 style="font-size: 1.05rem; margin-bottom: 0.5rem;">¿Empezamos?</h2>
+    <p style="font-size: 0.88rem; color: var(--fg-soft); margin-bottom: 1.25rem; line-height: 1.6;">
+      Si tienes un radio DMR que no puedes programar, una antena con SWR alto
+      o simplemente quieres entender cómo funciona todo esto — empieza por aquí.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a
+        href="/recursos-gratis/"
+        style="
+          background: var(--accent);
+          color: var(--color-graphite);
+          font-family: var(--font-mono);
+          font-weight: 700;
+          font-size: 0.85rem;
+          text-decoration: none;
+          padding: 0.55rem 1.2rem;
+          border-radius: 3px;
+          border-bottom: 2px solid var(--accent-deep);
+        "
+      >
+        Descargar tabla DMR gratis
+      </a>
+      <a
+        href="/blog/"
+        style="
+          color: var(--fg);
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
+          text-decoration: none;
+          padding: 0.55rem 1rem;
+          border: 1px solid var(--border);
+          border-radius: 3px;
+        "
+      >
+        Ver todos los artículos
+      </a>
+    </div>
+  </section>
+
+</PageLayout>
+
+<style>
+  @media (max-width: 540px) {
+    div[style*="grid-template-columns: 200px"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

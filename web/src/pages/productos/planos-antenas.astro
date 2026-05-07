@@ -1,0 +1,71 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+---
+
+<PageLayout
+  title="Planos de Antenas HF y VHF"
+  description="Planos PDF para construir antenas caseras: dipolos, end-fed, verticales, Yagi 2m y loop magnética."
+  wide={false}
+>
+
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border);">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">
+      SKU002 · PDF imprimible + DXF
+    </p>
+    <h1 style="font-size: clamp(1.5rem, 4vw, 2.2rem); margin-bottom: 1rem; line-height: 1.2;">
+      Planos de Antenas HF y VHF
+    </h1>
+    <p style="font-size: 1.05rem; color: var(--fg-soft); line-height: 1.7; max-width: 580px; margin-bottom: 1.5rem;">
+      Los planos que llevas al taller. Medidas exactas, lista de materiales con precios en COP y USD,
+      diagrama de radiación simulado e instrucciones de construcción. Formato PDF A3 imprimible.
+    </p>
+    <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+      <p style="font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: var(--accent); margin: 0; line-height: 1;">
+        $14.99 <span style="font-size: 1rem; color: var(--fg-soft);">USD</span>
+      </p>
+      <a href="https://gumroad.com/l/planos-antenas" target="_blank" rel="noopener" style="
+        background: var(--accent); color: var(--color-graphite);
+        font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;
+        text-decoration: none; padding: 0.7rem 1.5rem; border-radius: 3px;
+        border-bottom: 2px solid var(--accent-deep); display: inline-block;
+      ">Comprar y descargar →</a>
+    </div>
+  </section>
+
+  <section style="padding-block: 2rem; border-bottom: 1px solid var(--border);">
+    <h2 style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1.25rem;">
+      Los 5 planos incluidos
+    </h2>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      {[
+        { num: '01', title: 'Dipolo multibanda 40m + 20m con trampa', band: '40m / 20m', desc: 'El más versátil. Una sola antena que cubre dos bandas HF con trampa resonante. Medidas para construcción casera con materiales de ferretería.' },
+        { num: '02', title: 'End-Fed Half Wave (EFHW) 40m + transformador 49:1', band: '40m / 20m / 10m', desc: 'Antena de un solo alambre que opera en armónicos. Incluye plano del transformador 49:1 con toroide T-240-43.' },
+        { num: '03', title: 'Vertical λ/4 para 20m con radiales', band: '20m', desc: 'Vertical de cuarto de onda con plano de tierra de 16 radiales. Ideal para DX con bajo ángulo de radiación.' },
+        { num: '04', title: 'Yagi 3 elementos para 2 metros (VHF)', band: '2m (144 MHz)', desc: 'Yagi ligera de aluminio para VHF. Boom de 80 cm, alta ganancia, ideal para comunicaciones de emergencia y FM.' },
+        { num: '05', title: 'Loop magnética para 20m y 15m (espacios reducidos)', band: '20m / 15m', desc: 'Para apartamentos y espacios sin posibilidad de antenas exteriores. Alta Q, pequeña huella. Con instrucciones de ajuste de condensador variable.' },
+      ].map(({ num, title, band, desc }) => (
+        <div style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.15rem; display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; align-items: start;">
+          <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); margin: 0; padding-top: 0.2rem;">{num}</p>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.3rem; flex-wrap: wrap;">
+              <h3 style="font-size: 0.95rem; margin: 0;">{title}</h3>
+              <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--fg-soft); border: 1px solid var(--border); padding: 0.1rem 0.4rem; border-radius: 2px; white-space: nowrap;">{band}</span>
+            </div>
+            <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">{desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section style="padding-block: 2.5rem; text-align: center;">
+    <a href="https://gumroad.com/l/planos-antenas" target="_blank" rel="noopener" style="
+      background: var(--accent); color: var(--color-graphite);
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; padding: 0.75rem 2rem; border-radius: 3px;
+      border-bottom: 2px solid var(--accent-deep); display: inline-block;
+    ">Comprar 5 planos — $14.99 USD →</a>
+    <p style="font-size: 0.8rem; color: var(--fg-soft); font-family: var(--font-mono); margin-top: 0.75rem;">PDF A3 imprimible + DXF · Descarga inmediata</p>
+  </section>
+
+</PageLayout>

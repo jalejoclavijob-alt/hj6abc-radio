@@ -1,0 +1,531 @@
+---
+import PageLayout from '../layouts/PageLayout.astro'
+import Card from '../components/Card.astro'
+import BandTag from '../components/BandTag.astro'
+import Newsletter from '../components/Newsletter.astro'
+import { getCollection } from 'astro:content'
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft)
+const recentPosts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3)
+
+const categoryColor: Record<string, string> = {
+  'HF & Antenas':          'var(--accent)',
+  'Modos Digitales DMR':   'var(--fg-soft)',
+  'VHF & Emergencias':     'var(--danger)',
+  'Regulatorio':           'var(--ok)',
+  'Equipos':               'var(--fg-soft)',
+}
+---
+
+<PageLayout
+  title="Radioafición técnica en español"
+  description="Guías, herramientas y productos digitales de radioafición: DMR, antenas HF y VHF/EmComm desde Colombia."
+  wide={true}
+>
+
+  <!-- ============================================================
+       HERO — Propuesta de valor
+       ============================================================ -->
+  <section
+    style="
+      padding-block: 4rem 3.5rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 860px;
+    "
+  >
+    <p
+      style="
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--fg-soft);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      "
+    >
+      <span style="display: inline-block; width: 6px; height: 6px; background: var(--ok); border-radius: 50%;"></span>
+      Radioaficionado HJ6ABC · Colombia
+    </p>
+
+    <h1
+      style="
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+        color: var(--fg);
+        max-width: 780px;
+      "
+    >
+      Aprende a construir antenas, programar radios DMR y operar en HF —<br />
+      <span style="color: var(--accent);">sin manuales en inglés ni experimentos a ciegas.</span>
+    </h1>
+
+    <p
+      style="
+        font-size: 1.05rem;
+        color: var(--fg-soft);
+        max-width: 600px;
+        line-height: 1.7;
+        margin-bottom: 2.5rem;
+      "
+    >
+      Soy operador con más de 25 años en las bandas. Acá comparto lo que funciona:
+      guías técnicas paso a paso, herramientas web gratuitas y planos listos para construir.
+      Sin hype, sin atajos. Radioafición real.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center;">
+      <a
+        href="/recursos-gratis/"
+        style="
+          background: var(--accent);
+          color: var(--color-graphite);
+          font-family: var(--font-mono);
+          font-weight: 700;
+          font-size: 0.88rem;
+          text-decoration: none;
+          padding: 0.65rem 1.4rem;
+          border-radius: 3px;
+          border-bottom: 2px solid var(--accent-deep);
+          display: inline-block;
+        "
+      >
+        Descargar tabla DMR gratis →
+      </a>
+      <a
+        href="/herramientas/calculadora-antenas/"
+        style="
+          color: var(--fg);
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
+          text-decoration: none;
+          padding: 0.65rem 1.1rem;
+          border: 1px solid var(--border);
+          border-radius: 3px;
+          display: inline-block;
+        "
+      >
+        Calculadora de antenas
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3 PILARES
+       ============================================================ -->
+  <section style="padding-block: 3.5rem; border-bottom: 1px solid var(--border);">
+    <h2
+      style="
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--fg-soft);
+        margin-bottom: 2rem;
+      "
+    >
+      Tres verticales técnicas
+    </h2>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+      "
+    >
+      <!-- Pilar 1 — HF & Antenas -->
+      <Card variant="default" href="/pilares/hf-antenas/">
+        <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 1.4rem;
+              color: var(--accent);
+              line-height: 1;
+              flex-shrink: 0;
+            "
+            aria-hidden="true"
+          >⊢</span>
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem; color: var(--fg);">HF y Antenas Caseras</h3>
+            <p style="font-size: 0.85rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">
+              Construye dipolos, end-fed y verticals desde cero. Opera en 40m, 20m y más
+              con antenas de $5 USD que superan a las comerciales.
+            </p>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem;">
+          <BandTag band="40m" />
+          <BandTag band="20m" />
+          <BandTag band="15m" />
+          <BandTag band="10m" />
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-top: 1rem; margin-bottom: 0;">
+          Ver pilar →
+        </p>
+      </Card>
+
+      <!-- Pilar 2 — DMR Digital -->
+      <Card variant="default" href="/pilares/dmr-digital/">
+        <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 1.4rem;
+              color: var(--accent);
+              line-height: 1;
+              flex-shrink: 0;
+            "
+            aria-hidden="true"
+          >◈</span>
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem; color: var(--fg);">Modos Digitales DMR</h3>
+            <p style="font-size: 0.85rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">
+              Programar un Baofeng DM-1702 no debería ser un misterio. Guías paso a paso,
+              codeplugs listos y BrandMeister explicado en español.
+            </p>
+          </div>
+        </div>
+        <div style="margin-top: 0.75rem;">
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 0.72rem;
+              color: var(--fg-soft);
+              border: 1px solid var(--border);
+              padding: 0.15rem 0.5rem;
+              border-radius: 3px;
+            "
+          >Baofeng DM-1702</span>
+          &nbsp;
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 0.72rem;
+              color: var(--fg-soft);
+              border: 1px solid var(--border);
+              padding: 0.15rem 0.5rem;
+              border-radius: 3px;
+            "
+          >TYT MD-380</span>
+          &nbsp;
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 0.72rem;
+              color: var(--fg-soft);
+              border: 1px solid var(--border);
+              padding: 0.15rem 0.5rem;
+              border-radius: 3px;
+            "
+          >Anytone 878</span>
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-top: 1rem; margin-bottom: 0;">
+          Ver pilar →
+        </p>
+      </Card>
+
+      <!-- Pilar 3 — VHF & Emergencias -->
+      <Card variant="default" href="/pilares/vhf-emergencias/">
+        <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 1.4rem;
+              color: var(--accent);
+              line-height: 1;
+              flex-shrink: 0;
+            "
+            aria-hidden="true"
+          >⋄</span>
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem; color: var(--fg);">VHF y Comunicaciones de Emergencia</h3>
+            <p style="font-size: 0.85rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">
+              Prepara tu estación para cuando las redes fallan. Go-boxes, radios Motorola
+              adaptados y planes EmComm para tu comunidad.
+            </p>
+          </div>
+        </div>
+        <div style="margin-top: 0.75rem;">
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 0.72rem;
+              color: var(--fg-soft);
+              border: 1px solid var(--border);
+              padding: 0.15rem 0.5rem;
+              border-radius: 3px;
+            "
+          >Motorola PRO 5100</span>
+          &nbsp;
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 0.72rem;
+              color: var(--fg-soft);
+              border: 1px solid var(--border);
+              padding: 0.15rem 0.5rem;
+              border-radius: 3px;
+            "
+          >EmComm</span>
+          &nbsp;
+          <span
+            style="
+              font-family: var(--font-mono);
+              font-size: 0.72rem;
+              color: var(--fg-soft);
+              border: 1px solid var(--border);
+              padding: 0.15rem 0.5rem;
+              border-radius: 3px;
+            "
+          >Go-Box</span>
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-top: 1rem; margin-bottom: 0;">
+          Ver pilar →
+        </p>
+      </Card>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3 HERRAMIENTAS GRATUITAS
+       ============================================================ -->
+  <section style="padding-block: 3.5rem; border-bottom: 1px solid var(--border);">
+    <h2
+      style="
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--fg-soft);
+        margin-bottom: 2rem;
+      "
+    >
+      Herramientas gratuitas
+    </h2>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.25rem;
+      "
+    >
+      <!-- Calculadora antenas -->
+      <Card variant="tool" href="/herramientas/calculadora-antenas/">
+        <p
+          style="
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ok);
+            margin-bottom: 0.6rem;
+          "
+        >
+          Herramienta · HF
+        </p>
+        <h3 style="font-size: 1rem; margin-bottom: 0.4rem; color: var(--fg);">Calculadora de Antenas</h3>
+        <p style="font-size: 0.83rem; color: var(--fg-soft); margin-bottom: 1rem; line-height: 1.6;">
+          Calcula las medidas exactas de tu dipolo, end-fed o vertical para cualquier
+          frecuencia de 1.8 a 450 MHz. Con diagrama SVG descargable.
+        </p>
+        <p
+          style="
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ok);
+          "
+        >
+          Abrir calculadora →
+        </p>
+      </Card>
+
+      <!-- Semáforo de propagación -->
+      <Card variant="tool" href="/herramientas/semaforo-propagacion/">
+        <p
+          style="
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ok);
+            margin-bottom: 0.6rem;
+          "
+        >
+          Herramienta · Propagación
+        </p>
+        <h3 style="font-size: 1rem; margin-bottom: 0.4rem; color: var(--fg);">Semáforo de Propagación HF</h3>
+        <p style="font-size: 0.83rem; color: var(--fg-soft); margin-bottom: 1rem; line-height: 1.6;">
+          Condiciones actuales de las 6 bandas HF basadas en datos NOAA en tiempo real.
+          Índice K, SFI y alertas de tormentas geomagnéticas.
+        </p>
+        <p
+          style="
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ok);
+          "
+        >
+          Ver semáforo →
+        </p>
+      </Card>
+
+      <!-- Generador codeplugs -->
+      <Card variant="tool" href="/herramientas/generador-codeplug-dmr/">
+        <p
+          style="
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ok);
+            margin-bottom: 0.6rem;
+          "
+        >
+          Herramienta · DMR
+        </p>
+        <h3 style="font-size: 1rem; margin-bottom: 0.4rem; color: var(--fg);">Generador de Codeplugs DMR</h3>
+        <p style="font-size: 0.83rem; color: var(--fg-soft); margin-bottom: 1rem; line-height: 1.6;">
+          Genera el codeplug para tu radio con todas las repetidoras BrandMeister de
+          Colombia, Venezuela, México, Argentina o España. Descarga el CSV listo.
+        </p>
+        <p
+          style="
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ok);
+          "
+        >
+          Generar codeplug →
+        </p>
+      </Card>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÚLTIMOS ARTÍCULOS (placeholder — se llenará con Content Collections)
+       ============================================================ -->
+  <section style="padding-block: 3.5rem; border-bottom: 1px solid var(--border);">
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      "
+    >
+      <h2
+        style="
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--fg-soft);
+          margin: 0;
+        "
+      >
+        Últimos artículos
+      </h2>
+      <a
+        href="/blog/"
+        style="
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          color: var(--accent);
+          text-decoration: none;
+        "
+      >
+        Ver todos →
+      </a>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+      "
+    >
+      {recentPosts.map(post => (
+        <Card variant="post" href={`/blog/${post.slug}/`}>
+          <p
+            style={`
+              font-family: var(--font-mono);
+              font-size: 0.68rem;
+              color: ${categoryColor[post.data.category] ?? 'var(--fg-soft)'};
+              margin-bottom: 0.5rem;
+            `}
+          >
+            {post.data.category} · {post.data.readingTime} min
+          </p>
+          <h3 style="font-size: 0.98rem; margin-bottom: 0.5rem; color: var(--fg); line-height: 1.4;">
+            {post.data.title}
+          </h3>
+          <p style="font-size: 0.82rem; color: var(--fg-soft); margin: 0; line-height: 1.55;">
+            {post.data.description}
+          </p>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CREDENCIALES / PRUEBA SOCIAL
+       ============================================================ -->
+  <section
+    style="
+      padding-block: 3rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    "
+  >
+    {[
+      { num: '+25', label: 'años en las bandas', sub: 'HF, VHF y modos digitales' },
+      { num: 'HJ6ABC', label: 'indicativo activo', sub: 'Categoría HJ — Colombia' },
+      { num: '3', label: 'herramientas gratuitas', sub: 'calculadora · semáforo · codeplug' },
+      { num: '100%', label: 'contenido en español', sub: 'para el mercado hispanohablante' }
+    ].map(item => (
+      <div>
+        <p
+          style="
+            font-family: var(--font-mono);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.2rem;
+            line-height: 1;
+          "
+        >
+          {item.num}
+        </p>
+        <p style="font-weight: 600; color: var(--fg); margin-bottom: 0.2rem; font-size: 0.9rem;">{item.label}</p>
+        <p style="font-size: 0.78rem; color: var(--fg-soft); margin: 0; font-family: var(--font-mono);">{item.sub}</p>
+      </div>
+    ))}
+  </section>
+
+  <!-- ============================================================
+       LEAD MAGNET / NEWSLETTER
+       ============================================================ -->
+  <section style="padding-block: 3.5rem;">
+    <Newsletter variant="section" />
+  </section>
+
+</PageLayout>

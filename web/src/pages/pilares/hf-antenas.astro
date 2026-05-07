@@ -1,0 +1,188 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import Card from '../../components/Card.astro'
+import BandTag from '../../components/BandTag.astro'
+import Newsletter from '../../components/Newsletter.astro'
+import { getCollection } from 'astro:content'
+
+const posts = await getCollection('blog', p =>
+  !p.data.draft && p.data.category === 'HF & Antenas'
+)
+const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+---
+
+<PageLayout
+  title="HF y Antenas Caseras — Construye y opera desde Colombia"
+  description="Guías técnicas de antenas HF caseras: dipolos, end-fed, verticals y yagis. Fórmulas, materiales y paso a paso para operar en 40m, 20m, 15m y 10m."
+  wide={true}
+>
+
+  <!-- Hero del pilar -->
+  <section style="padding-block: 3rem 2.5rem; border-bottom: 1px solid var(--border); max-width: 820px;">
+    <p style="
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    ">
+      <span style="font-size: 1.2rem; line-height: 1;">⊢</span>
+      Pilar 1 de 3
+    </p>
+    <h1 style="font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 1rem; line-height: 1.2;">
+      HF y Antenas Caseras
+    </h1>
+    <p style="font-size: 1.05rem; color: var(--fg-soft); line-height: 1.7; max-width: 640px; margin-bottom: 1.5rem;">
+      Operar en HF no requiere antenas caras. Con alambre de cobre, un balun casero y las
+      fórmulas correctas puedes construir una antena que supera a muchas comerciales.
+      Esto es lo que se aprende operando con el Kenwood TS-140S sin sintonizador automático.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      <BandTag band="40m" />
+      <BandTag band="20m" />
+      <BandTag band="15m" />
+      <BandTag band="10m" />
+    </div>
+  </section>
+
+  <!-- Qué encontrarás aquí -->
+  <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+    <h2 style="
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+      margin-bottom: 1.5rem;
+    ">Temas cubiertos</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+      {[
+        {
+          title: 'Antenas de alambre',
+          desc: 'Dipolo de media onda, end-fed half-wave (EFHW), vertical cuarto de onda. Medidas, materiales y proceso de ajuste de SWR.',
+          icon: '—',
+        },
+        {
+          title: 'Teoría aplicada',
+          desc: 'Impedancia, relación de onda estacionaria (ROS/SWR), baluns 1:1 y 49:1, líneas de transmisión. Explicado con ejemplos reales.',
+          icon: '≡',
+        },
+        {
+          title: 'Kenwood TS-140S',
+          desc: 'Modificaciones documentadas, reparaciones comunes y operación DX sin sintonizador automático. Un radio de los 80s que sigue siendo competitivo.',
+          icon: '◉',
+        },
+        {
+          title: 'Propagación HF',
+          desc: 'Ciclo solar, índice K, SFI y cómo usarlos para decidir cuándo y en qué banda operar. Interpretación práctica sin matemáticas innecesarias.',
+          icon: '~',
+        },
+      ].map(item => (
+        <div style="
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          border-radius: 4px;
+          padding: 1.25rem;
+        ">
+          <p style="
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+          ">{item.icon}</p>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.4rem;">{item.title}</h3>
+          <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Herramienta relacionada -->
+  <section style="padding-block: 2rem; border-bottom: 1px solid var(--border);">
+    <Card variant="tool" href="/herramientas/calculadora-antenas/">
+      <div style="display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;">
+        <div>
+          <p style="
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ok);
+            margin-bottom: 0.4rem;
+          ">Herramienta gratuita</p>
+          <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">Calculadora de Antenas HF</h3>
+          <p style="font-size: 0.85rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">
+            Ingresa la frecuencia objetivo y obtén las medidas exactas de tu dipolo, end-fed o vertical,
+            con el factor de velocidad aplicado. Con diagrama SVG descargable.
+          </p>
+        </div>
+        <p style="
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          color: var(--ok);
+          white-space: nowrap;
+          flex-shrink: 0;
+        ">Abrir →</p>
+      </div>
+    </Card>
+  </section>
+
+  <!-- Artículos del pilar -->
+  {sortedPosts.length > 0 ? (
+    <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+      <h2 style="
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--fg-soft);
+        margin-bottom: 1.5rem;
+      ">Artículos</h2>
+      <div style="display: flex; flex-direction: column; gap: 0.85rem; max-width: 720px;">
+        {sortedPosts.map(post => (
+          <Card variant="post" href={`/blog/${post.slug}/`}>
+            <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+              <div>
+                <h3 style="font-size: 0.98rem; font-weight: 600; margin-bottom: 0.3rem; line-height: 1.4; color: var(--fg);">
+                  {post.data.title}
+                </h3>
+                <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.55;">
+                  {post.data.description}
+                </p>
+              </div>
+              <p style="
+                font-family: var(--font-mono);
+                font-size: 0.72rem;
+                color: var(--fg-soft);
+                white-space: nowrap;
+                flex-shrink: 0;
+                margin: 0;
+              ">{post.data.readingTime} min</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </section>
+  ) : (
+    <section style="padding-block: 2.5rem; border-bottom: 1px solid var(--border);">
+      <p style="color: var(--fg-soft); font-family: var(--font-mono); font-size: 0.85rem;">
+        Primeros artículos en preparación — suscríbete para recibir una notificación.
+      </p>
+    </section>
+  )}
+
+  <!-- Newsletter -->
+  <section style="padding-block: 3rem;">
+    <Newsletter variant="section" />
+  </section>
+
+</PageLayout>

@@ -1,0 +1,114 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+---
+
+<PageLayout
+  title="Consultoría 1:1 — Diagnóstico de Estación · HJ6ABC"
+  description="Sesión de 60 minutos por videollamada para diagnosticar tu estación. SWR, ruido de RF, configuración DMR, diseño de estación. Máximo 4 sesiones por mes."
+>
+
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border); max-width: 640px;">
+    <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">
+      Servicio · $99 USD / hora
+    </p>
+    <h1 style="font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 0.75rem; line-height: 1.25;">
+      Consultoría 1:1 — Diagnóstico de Estación
+    </h1>
+    <p style="font-size: 0.95rem; color: var(--fg-soft); line-height: 1.7; margin: 0;">
+      Una sesión de 60 minutos por videollamada con pantalla compartida. Traes el problema,
+      yo traigo 25+ años de experiencia en las bandas y el tiempo para analizarlo sin rodeos.
+    </p>
+  </section>
+
+  <!-- Para qué sirve -->
+  <section style="padding-block: 2rem 1.5rem; border-bottom: 1px solid var(--border); max-width: 640px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1rem;">
+      Problemas que resolvemos en la sesión
+    </p>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      {[
+        { title: 'SWR alto o errático', desc: 'Diagnosticamos si el problema está en la antena, el coaxial, el conector o en la medición misma.' },
+        { title: 'Ruido de RF en el shack', desc: 'Identificamos fuentes de interferencia (fuentes switching, UPS, LED) y estrategias de mitigación.' },
+        { title: 'Estación en espacio reducido', desc: 'Opciones de antenas compactas, verticales de carga y estrategias de instalación en apartamento o lote pequeño.' },
+        { title: 'Configuración de software DMR', desc: 'CPS para DM-1702, MD-380 o Anytone 878: codeplug, talkgroups, BrandMeister, codificación de audio.' },
+        { title: 'Primer equipo HF', desc: 'Qué radio tiene sentido para tu presupuesto y objetivos, qué antena construir primero, por dónde empezar.' },
+      ].map(item => (
+        <div style="padding: 0.85rem 1rem; background: var(--bg-surface); border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: 3px;">
+          <p style="font-weight: 600; font-size: 0.9rem; color: var(--fg); margin-bottom: 0.25rem;">{item.title}</p>
+          <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Detalles -->
+  <section style="padding-block: 2rem 1.5rem; border-bottom: 1px solid var(--border); max-width: 640px;">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1rem;">
+      Cómo funciona
+    </p>
+    <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+      {[
+        ['Duración', '60 minutos por videollamada (Google Meet o Zoom)'],
+        ['Precio', '$99 USD — pago por adelantado vía Stripe o Calendly'],
+        ['Disponibilidad', 'Máximo 4 sesiones por mes. Horario flexible (Colombia / UTC-5)'],
+        ['Preparación', 'Te envío un formulario 24h antes para describir el problema con detalle'],
+        ['Entregable', 'Grabación de la sesión + resumen escrito con los próximos pasos'],
+      ].map(([label, val]) => (
+        <div style="display: grid; grid-template-columns: 130px 1fr; gap: 0.5rem;">
+          <p style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--fg-soft); text-transform: uppercase; letter-spacing: 0.04em; margin: 0; padding-top: 0.05rem;">{label}</p>
+          <p style="font-size: 0.88rem; color: var(--fg); margin: 0; line-height: 1.5;">{val}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-block: 2rem 3rem; max-width: 580px;">
+    <div style="background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 4px; padding: 1.5rem;">
+      <p style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem;">Consultar disponibilidad</p>
+      <p style="font-size: 0.85rem; color: var(--fg-soft); line-height: 1.65; margin-bottom: 1rem;">
+        Usa el formulario de contacto para describir brevemente tu problema y confirmar
+        que hay espacio disponible antes de hacer el pago.
+      </p>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a
+          href="/contacto/"
+          style="
+            background: var(--accent);
+            color: var(--color-graphite);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            padding: 0.6rem 1.3rem;
+            border-radius: 3px;
+            border-bottom: 2px solid var(--accent-deep);
+            display: inline-block;
+          "
+        >
+          Escribir a HJ6ABC →
+        </a>
+        <a
+          href="/productos/"
+          style="
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            display: inline-block;
+          "
+        >
+          Ver todos los productos
+        </a>
+      </div>
+    </div>
+
+    <p style="font-size: 0.78rem; color: var(--fg-soft); margin-top: 1rem; font-family: var(--font-mono);">
+      Si el problema es urgente o requiere múltiples sesiones, también lo conversamos por correo antes de reservar.
+    </p>
+  </section>
+
+</PageLayout>

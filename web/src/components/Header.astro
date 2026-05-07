@@ -1,0 +1,192 @@
+---
+import ThemeSwitcher from './ThemeSwitcher.astro'
+
+const navLinks = [
+  { href: '/pilares/hf-antenas/', label: 'HF & Antenas' },
+  { href: '/pilares/dmr-digital/', label: 'DMR Digital' },
+  { href: '/pilares/vhf-emergencias/', label: 'VHF & Emergencias' },
+  { href: '/herramientas/', label: 'Herramientas' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/productos/', label: 'Productos' },
+  { href: '/sobre/', label: 'Sobre' },
+]
+
+const pathname = Astro.url.pathname
+---
+
+<header
+  style="
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  "
+>
+  <div
+    style="
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+      height: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    "
+  >
+    <!-- Logo tipográfico: HJ6ABC · radio -->
+    <a
+      href="/"
+      style="
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        text-decoration: none;
+        flex-shrink: 0;
+      "
+      aria-label="HJ6ABC · radio — Inicio"
+    >
+      <span
+        style="
+          font-family: var(--font-mono);
+          font-weight: 700;
+          font-size: 1rem;
+          letter-spacing: 0.05em;
+          color: var(--nav-fg);
+        "
+      >HJ6ABC</span>
+      <span
+        style="
+          color: var(--accent);
+          font-family: var(--font-mono);
+          font-weight: 700;
+          font-size: 1rem;
+        "
+        aria-hidden="true"
+      >·</span>
+      <span
+        style="
+          font-family: var(--font-body);
+          font-weight: 400;
+          font-size: 0.9rem;
+          color: var(--nav-fg);
+          opacity: 0.75;
+        "
+      >radio</span>
+    </a>
+
+    <!-- Navegación principal — desktop -->
+    <nav
+      aria-label="Navegación principal"
+      style="
+        display: flex;
+        align-items: center;
+        gap: 0.15rem;
+        flex: 1;
+        justify-content: center;
+        flex-wrap: wrap;
+      "
+    >
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          style={`
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--nav-fg);
+            text-decoration: none;
+            padding: 0.3rem 0.65rem;
+            border-radius: 3px;
+            transition: background 0.15s, color 0.15s;
+            opacity: ${pathname.startsWith(link.href) ? '1' : '0.72'};
+            background: ${pathname.startsWith(link.href) ? 'rgba(255,255,255,0.1)' : 'transparent'};
+          `}
+          aria-current={pathname.startsWith(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Controles derechos -->
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
+      <ThemeSwitcher />
+      <a
+        href="/recursos-gratis/"
+        style="
+          font-family: var(--font-mono);
+          font-size: 0.75rem;
+          font-weight: 700;
+          letter-spacing: 0.03em;
+          color: var(--nav-bg);
+          background: var(--accent);
+          text-decoration: none;
+          padding: 0.35rem 0.8rem;
+          border-radius: 3px;
+          border-bottom: 2px solid var(--accent-deep);
+          transition: filter 0.15s;
+          white-space: nowrap;
+        "
+      >
+        Recursos gratis
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Menú móvil — se muestra debajo del header en pantallas pequeñas -->
+<details id="mobile-menu" style="display: none;">
+  <summary style="display: none;">Menú</summary>
+  <nav
+    style="
+      background: var(--nav-bg);
+      padding: 0.75rem 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    "
+  >
+    {navLinks.map(link => (
+      <a
+        href={link.href}
+        style="
+          color: var(--nav-fg);
+          text-decoration: none;
+          padding: 0.5rem 0;
+          font-size: 0.9rem;
+          font-weight: 500;
+          border-bottom: 1px solid rgba(255,255,255,0.08);
+        "
+      >
+        {link.label}
+      </a>
+    ))}
+    <a
+      href="/recursos-gratis/"
+      style="
+        color: var(--accent);
+        text-decoration: none;
+        padding: 0.5rem 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 0.25rem;
+      "
+    >
+      Recursos gratis →
+    </a>
+  </nav>
+</details>
+
+<style>
+  @media (max-width: 768px) {
+    nav[aria-label="Navegación principal"] {
+      display: none !important;
+    }
+    #mobile-menu {
+      display: block !important;
+    }
+  }
+</style>

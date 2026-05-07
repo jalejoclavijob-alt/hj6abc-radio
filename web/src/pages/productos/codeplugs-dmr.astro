@@ -1,0 +1,155 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import ProductCTA from '../../components/ProductCTA.astro'
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Pack Codeplugs DMR Colombia y Latinoamerica',
+  description: 'Codeplugs DMR curados para Baofeng DM-1702, TYT MD-380 y Anytone 878.',
+  brand: {
+    '@type': 'Brand',
+    name: 'HJ6ABC radio'
+  },
+  category: 'Digital radio codeplug',
+  image: 'https://hj6abc.com/og-default.png',
+  offers: {
+    '@type': 'Offer',
+    url: 'https://hj6abc.com/productos/codeplugs-dmr/',
+    price: '19',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock'
+  }
+}
+---
+
+<PageLayout
+  title="Pack Codeplugs DMR Colombia y Latinoamérica"
+  description="Codeplugs curados para Baofeng DM-1702, TYT MD-380 y Anytone 878 con repetidoras, talkgroups y guía."
+  schema={productSchema}
+  wide={false}
+>
+
+  <!-- Hero del producto -->
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border);">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">
+      SKU001 · Infoproducto digital
+    </p>
+    <h1 style="font-size: clamp(1.5rem, 4vw, 2.2rem); margin-bottom: 1rem; line-height: 1.2;">
+      Pack Codeplugs DMR<br />Colombia / Latinoamérica
+    </h1>
+    <p style="font-size: 1.05rem; color: var(--fg-soft); line-height: 1.7; max-width: 580px; margin-bottom: 1.5rem;">
+      El codeplug completo para tu radio DMR. Repetidoras BrandMeister verificadas, talkgroups
+      organizados, zonas geográficas configuradas. Cárgalo y opera en menos de 10 minutos.
+    </p>
+    <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+      <p style="font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: var(--accent); margin: 0; line-height: 1;">
+        $19 <span style="font-size: 1rem; color: var(--fg-soft);">USD</span>
+      </p>
+      <a href="https://gumroad.com/l/codeplugs-dmr" target="_blank" rel="noopener" style="
+        background: var(--accent);
+        color: var(--color-graphite);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 3px;
+        border-bottom: 2px solid var(--accent-deep);
+        display: inline-block;
+      ">Comprar y descargar →</a>
+      <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-soft); margin: 0;">
+        Descarga inmediata · Pago seguro · Gumroad
+      </p>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section style="padding-block: 2rem; border-bottom: 1px solid var(--border);">
+    <h2 style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1.25rem;">Contenido del pack</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+      {[
+        { title: 'Baofeng DM-1702', desc: 'Codeplug completo en formato .rdt + CSV por zona. Compatible con CPS V2.01.08 y superior.' },
+        { title: 'TYT MD-380', desc: 'Formato nativo TYT. Mismo contenido de repetidoras, adaptado al protocolo del MD-380.' },
+        { title: 'Anytone 878', desc: 'Formato Anytone. Incluye configuración de zones y scanlists ya organizadas.' },
+        { title: 'Guía de instalación PDF', desc: '5 páginas con capturas de pantalla. Desde cero hasta el primer QSO digital.' },
+      ].map(({ title, desc }) => (
+        <div style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.15rem;">
+          <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem;">Incluye</p>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.35rem;">{title}</h3>
+          <p style="font-size: 0.83rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">{desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem;">
+      <p style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">Países incluidos</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {['Colombia 🇨🇴', 'Venezuela 🇻🇪', 'México 🇲🇽', 'Argentina 🇦🇷', 'España 🇪🇸'].map(p => (
+          <span style="font-family: var(--font-mono); font-size: 0.82rem; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 2px; color: var(--fg);">{p}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciador -->
+  <section style="padding-block: 2rem; border-bottom: 1px solid var(--border);">
+    <h2 style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1.25rem;">
+      ¿Por qué no solo el generador gratuito?
+    </h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 620px;">
+      <div>
+        <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ok); margin-bottom: 0.75rem;">Generador gratuito</p>
+        {['CSV básico con frecuencias', 'Sin talkgroups configurados', 'Sin organización por zonas', 'Sin configuración de escáneo', 'Sin guía de instalación'].map(item => (
+          <p style="font-size: 0.85rem; color: var(--fg-soft); margin-bottom: 0.4rem; padding-left: 0.75rem; border-left: 2px solid var(--border);">{item}</p>
+        ))}
+      </div>
+      <div>
+        <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">Pack curado ($19)</p>
+        {['Codeplug completo .rdt + CSV', 'Talkgroups con descripciones en español', 'Zonas geográficas organizadas', 'Escáneo configurado por defecto', 'Guía PDF con capturas de pantalla'].map(item => (
+          <p style="font-size: 0.85rem; color: var(--fg); margin-bottom: 0.4rem; padding-left: 0.75rem; border-left: 2px solid var(--accent);">{item}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Updates -->
+  <section style="padding-block: 2rem; border-bottom: 1px solid var(--border);">
+    <div style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem; display: flex; gap: 1rem; align-items: flex-start; max-width: 580px;">
+      <span style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--ok); line-height: 1; flex-shrink: 0;">↻</span>
+      <div>
+        <p style="font-weight: 600; color: var(--fg); margin-bottom: 0.25rem; font-size: 0.95rem;">Actualizaciones gratuitas por 12 meses</p>
+        <p style="font-size: 0.85rem; color: var(--fg-soft); line-height: 1.65; margin: 0;">
+          Las repetidoras BrandMeister cambian. El pack se actualiza mensualmente con la API oficial.
+          Compradores reciben las actualizaciones sin costo adicional durante el primer año.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section style="padding-block: 2.5rem;">
+    <div style="text-align: center; max-width: 480px; margin-inline: auto;">
+      <p style="font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem;">$19 USD</p>
+      <p style="color: var(--fg-soft); font-size: 0.88rem; margin-bottom: 1.5rem;">Descarga inmediata · DM-1702, MD-380 y Anytone 878</p>
+      <a href="https://gumroad.com/l/codeplugs-dmr" target="_blank" rel="noopener" style="
+        background: var(--accent);
+        color: var(--color-graphite);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        padding: 0.75rem 2rem;
+        border-radius: 3px;
+        border-bottom: 2px solid var(--accent-deep);
+        display: inline-block;
+        margin-bottom: 1rem;
+      ">Comprar y descargar →</a>
+      <p style="font-size: 0.8rem; color: var(--fg-soft); font-family: var(--font-mono); margin: 0;">
+        Pago seguro vía Gumroad · Tarjeta, PayPal · También disponible en <a href="https://epayco.com" style="color: var(--accent);">ePayco</a> para Colombia
+      </p>
+    </div>
+  </section>
+
+</PageLayout>

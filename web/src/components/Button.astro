@@ -1,0 +1,102 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  href?: string
+  type?: 'button' | 'submit' | 'reset'
+  size?: 'sm' | 'md' | 'lg'
+  disabled?: boolean
+  loading?: boolean
+  class?: string
+}
+
+const {
+  variant = 'primary',
+  href,
+  type = 'button',
+  size = 'md',
+  disabled = false,
+  loading = false,
+  class: className = ''
+} = Astro.props
+
+const styles: Record<string, string> = {
+  primary: `
+    background: var(--accent);
+    color: var(--color-graphite);
+    border: none;
+    border-bottom: 2px solid var(--accent-deep);
+  `,
+  secondary: `
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-bottom: 2px solid var(--border);
+  `,
+  ghost: `
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid transparent;
+  `,
+  danger: `
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    border-bottom: 2px solid rgba(0,0,0,0.2);
+  `
+}
+
+const sizes: Record<string, string> = {
+  sm: 'font-size: 0.78rem; padding: 0.3rem 0.7rem;',
+  md: 'font-size: 0.88rem; padding: 0.5rem 1.1rem;',
+  lg: 'font-size: 1rem; padding: 0.7rem 1.5rem;'
+}
+
+const baseStyle = `
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.15s, opacity 0.15s;
+  white-space: nowrap;
+  line-height: 1.4;
+  ${styles[variant]}
+  ${sizes[size]}
+  ${disabled || loading ? 'opacity: 0.5; cursor: not-allowed; pointer-events: none;' : ''}
+`
+
+const Tag = href ? 'a' : 'button'
+---
+
+{href ? (
+  <a
+    href={href}
+    style={baseStyle}
+    class={className}
+    {...(disabled ? { 'aria-disabled': 'true', tabindex: '-1' } : {})}
+  >
+    {loading && <span aria-hidden="true" style="display: inline-block; width: 0.85em; height: 0.85em; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite;"></span>}
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    style={baseStyle}
+    class={className}
+    disabled={disabled || loading}
+    aria-busy={loading}
+  >
+    {loading && <span aria-hidden="true" style="display: inline-block; width: 0.85em; height: 0.85em; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite;"></span>}
+    <slot />
+  </button>
+)}
+
+<style>
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>

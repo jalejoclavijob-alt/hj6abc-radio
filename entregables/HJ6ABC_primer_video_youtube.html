@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>HJ6ABC - Primer video de YouTube</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 18mm 17mm;
+    }
+
+    :root {
+      --ink: #1A1814;
+      --soft: #4A463E;
+      --paper: #F4EFE6;
+      --line: #C8C0B0;
+      --amber: #D97706;
+      --deep: #92400E;
+      --panel: #2B2A28;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: white;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.8pt;
+      line-height: 1.55;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .cover {
+      min-height: 58vh;
+      border: 2px solid var(--panel);
+      padding: 34px 34px 28px;
+      margin-bottom: 32px;
+      background: linear-gradient(180deg, #fff 0%, var(--paper) 100%);
+      break-after: page;
+    }
+
+    .kicker {
+      color: var(--amber);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+    }
+
+    .cover h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32pt;
+      line-height: 1.08;
+      margin: 0 0 18px;
+      max-width: 620px;
+    }
+
+    .subtitle {
+      color: var(--soft);
+      font-size: 13pt;
+      line-height: 1.45;
+      max-width: 600px;
+      margin: 0 0 36px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .meta {
+      border-left: 4px solid var(--amber);
+      background: rgba(217, 119, 6, 0.08);
+      padding: 10px 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.2pt;
+    }
+
+    .meta strong {
+      display: block;
+      color: var(--panel);
+      margin-bottom: 3px;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      break-after: avoid;
+    }
+
+    main > h1 {
+      display: none;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18pt;
+      margin: 30px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    h3 {
+      font-size: 13pt;
+      margin: 20px 0 8px;
+      color: var(--deep);
+    }
+
+    p {
+      margin: 0 0 9px;
+    }
+
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 4px solid var(--amber);
+      background: var(--paper);
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    ul, ol {
+      margin: 7px 0 12px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.4pt;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 1px 4px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: var(--panel);
+      color: #F4EFE6;
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 9pt;
+      line-height: 1.45;
+      break-inside: avoid;
+    }
+
+    pre code {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 9.4pt;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--panel);
+      color: #F4EFE6;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.8pt;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 20px 0;
+    }
+
+    a {
+      color: var(--deep);
+      text-decoration: none;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.5pt;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="cover">
+      <p class="kicker">HJ6ABC · canal de YouTube</p>
+      <h1>Primer video: Baofeng DM-1702 y el error Radio Read Fail</h1>
+      <p class="subtitle">Guía de grabación para el operador HJ6ABC. El documento define el tema, la estructura del video, las tomas necesarias y las preguntas para construir comunidad.</p>
+      <div class="meta-grid">
+        <div class="meta"><strong>Duración ideal</strong>10 a 14 minutos</div>
+        <div class="meta"><strong>Formato</strong>Operador en cámara + PC + radio</div>
+        <div class="meta"><strong>Objetivo</strong>Resolver una falla concreta</div>
+        <div class="meta"><strong>Siguiente video</strong>Programar el DM-1702 completo</div>
+      </div>
+    </section>
+    <h1>YOUTUBE_FIRST_VIDEO.md - Primer video del canal HJ6ABC</h1>
+<blockquote>
+<p>Objetivo: lanzar el canal con un video util, especifico y comentable, conectado a un blog existente y al cluster SEO DMR/Baofeng DM-1702.</p>
+<p>Enfoque: solo grabacion. La edicion queda fuera de este documento.</p>
+</blockquote>
+<hr>
+<h2>1. Evaluacion de temas existentes</h2>
+<h3>Tema 1 - Error &quot;Radio Read Fail&quot; en Baofeng DM-1702</h3>
+<p><strong>Post asociado:</strong> <code>/blog/error-radio-read-fail-baofeng-dm-1702/</code></p>
+<p><strong>Calificacion para primer video:</strong> 9/10</p>
+<p>Es el mejor tema para abrir el canal porque:</p>
+<ul>
+<li>Ataca un dolor inmediato: el usuario ya esta frustrado.</li>
+<li>Tiene titulo natural de busqueda en YouTube y Google.</li>
+<li>Es facil de grabar con equipo real: radio, cable, PC, Administrador de dispositivos, CPS.</li>
+<li>Genera comunidad porque cada usuario tendra una variante del problema.</li>
+<li>No exige explicar todo DMR desde cero.</li>
+<li>Deja puerta abierta al segundo video: &quot;Como programar el DM-1702 completo&quot;.</li>
+</ul>
+<p><strong>Riesgo:</strong> si no se muestra el proceso real en pantalla o con el radio, puede sentirse generico. Debe grabarse con evidencia visual.</p>
+<h3>Tema 2 - Como programar Baofeng DM-1702 en Windows 11</h3>
+<p><strong>Post asociado:</strong> <code>/blog/programar-baofeng-dm-1702-windows-11/</code></p>
+<p><strong>Calificacion para primer video:</strong> 8/10</p>
+<p>Muy buen tema, pero es mas largo. Sirve mejor como segundo video porque necesita mas contexto, mas pasos y mas paciencia del espectador.</p>
+<h3>Tema 3 - Codeplug para Baofeng DM-1702 Colombia</h3>
+<p><strong>Post asociado:</strong> <code>/blog/codeplug-baofeng-dm-1702-colombia/</code></p>
+<p><strong>Calificacion para primer video:</strong> 7/10</p>
+<p>Excelente para conversion y producto futuro, pero no deberia ser el primer video porque puede sentirse comercial si el canal aun no genero confianza.</p>
+<h3>Tema 4 - Antena dipolo 40 metros</h3>
+<p><strong>Post asociado:</strong> <code>/blog/antena-dipolo-40-metros-medidas/</code></p>
+<p><strong>Calificacion para primer video:</strong> 7.5/10</p>
+<p>Buen video visual y educativo, pero requiere mas produccion fisica. Es mejor para el segundo bloque del canal, cuando ya haya una primera audiencia tecnica.</p>
+<hr>
+<h2>2. Decision</h2>
+<p>El primer video debe ser:</p>
+<h2>&quot;Baofeng DM-1702: solucion al error Radio Read Fail en Windows 11&quot;</h2>
+<h3>Titulos posibles</h3>
+<ol>
+<li><code>Baofeng DM-1702: solucion al error Radio Read Fail en Windows 11</code></li>
+<li><code>Radio Read Fail en Baofeng DM-1702: revisa esto antes de cambiar el cable</code></li>
+<li><code>Tu Baofeng DM-1702 no lee en el CPS? Solucion paso a paso</code></li>
+</ol>
+<p><strong>Recomendado:</strong> usar el titulo 1. Es directo, buscable y tecnico sin sonar exagerado.</p>
+<h3>Promesa del video</h3>
+<blockquote>
+<p>En menos de 15 minutos vas a saber si el problema esta en el driver, el puerto COM, el cable, el modo de programacion o la bateria del radio.</p>
+</blockquote>
+<hr>
+<h2>3. Estructura General del Video</h2>
+<p>Duracion ideal: 10-14 minutos.</p>
+<p>Formato: operador en camara + demostracion de radio/PC.</p>
+<h3>0:00-0:20 - Hook tecnico</h3>
+<p>Objetivo: capturar al usuario que llego frustrado.</p>
+<p>Guion sugerido:</p>
+<blockquote>
+<p>Si tu Baofeng DM-1702 llega al 3%, se queda pensando y despues aparece &quot;Radio Read Fail&quot;, no empieces comprando otro cable ni reinstalando Windows. En este video vamos a revisar las cinco causas reales, en orden, para que sepas exactamente donde esta fallando.</p>
+</blockquote>
+<p>Notas de grabacion:</p>
+<ul>
+<li>Mostrar el radio y el cable en la mano.</li>
+<li>Si es posible, mostrar el error en pantalla o en una captura impresa/monitor.</li>
+<li>No abrir con presentacion larga del canal.</li>
+</ul>
+<h3>0:20-0:50 - Autoridad breve</h3>
+<p>Objetivo: decir quien habla sin frenar el video.</p>
+<p>Guion sugerido:</p>
+<blockquote>
+<p>Soy HJ6ABC, radioaficionado en Colombia. En este canal vamos a trabajar radioaficion tecnica en espanol: DMR, antenas HF y equipos reales, sin vender humo y sin asumir que todos tienen laboratorio profesional en la casa.</p>
+</blockquote>
+<p>Notas:</p>
+<ul>
+<li>Maximo 30 segundos.</li>
+<li>No contar toda la historia del operador aqui.</li>
+</ul>
+<h3>0:50-1:30 - Mapa del diagnostico</h3>
+<p>Objetivo: bajar ansiedad y dar estructura.</p>
+<p>Guion sugerido:</p>
+<blockquote>
+<p>Este error casi siempre cae en una de cinco capas: driver, puerto COM, modo de programacion, energia del radio o inestabilidad USB. Vamos de lo mas probable a lo menos probable.</p>
+</blockquote>
+<p>Mostrar en voz o en papel:</p>
+<ol>
+<li>Driver CH341/CH340.</li>
+<li>Puerto COM en Windows.</li>
+<li>Puerto COM dentro del CPS.</li>
+<li>Modo programacion del radio.</li>
+<li>Bateria/cable/USB.</li>
+</ol>
+<h3>1:30-3:20 - Paso 1: verificar driver y puerto COM</h3>
+<p>Objetivo: resolver la causa mas basica.</p>
+<p>Grabacion necesaria:</p>
+<ul>
+<li>Pantalla del Administrador de dispositivos.</li>
+<li>Cable conectado y desconectado.</li>
+<li>Mostrar que aparece <code>USB-SERIAL CH340</code> o similar.</li>
+</ul>
+<p>Puntos que debe decir:</p>
+<ul>
+<li>Si no aparece ningun puerto, Windows no esta viendo el cable.</li>
+<li>Si aparece triangulo amarillo, el driver esta mal.</li>
+<li>Si aparece COM3/COM4 sin advertencia, anotar ese numero.</li>
+<li>No asumir que el puerto COM siempre sera el mismo.</li>
+</ul>
+<p>Frase para comunidad:</p>
+<blockquote>
+<p>Si a ti te aparece otro nombre de dispositivo, dejalo en comentarios con tu version de Windows y lo vamos documentando entre todos.</p>
+</blockquote>
+<h3>3:20-5:00 - Paso 2: configurar el COM en el CPS</h3>
+<p>Objetivo: conectar Windows con el software.</p>
+<p>Grabacion necesaria:</p>
+<ul>
+<li>Abrir CPS.</li>
+<li>Ir a <code>Options &gt; Set COM Port</code>.</li>
+<li>Seleccionar el COM correcto.</li>
+</ul>
+<p>Puntos:</p>
+<ul>
+<li>El CPS no adivina bien siempre.</li>
+<li>Si Windows dice COM4 y el CPS esta en COM3, va a fallar.</li>
+<li>Cerrar y abrir el CPS despues de cambiar puerto si sigue fallando.</li>
+</ul>
+<h3>5:00-7:00 - Paso 3: modo programacion del radio</h3>
+<p>Objetivo: atacar la causa estrella del video.</p>
+<p>Grabacion necesaria:</p>
+<ul>
+<li>Radio apagado.</li>
+<li>Cable conectado al radio.</li>
+<li>Cable conectado al PC.</li>
+<li>Encender el radio con el cable ya puesto.</li>
+</ul>
+<p>Puntos:</p>
+<ul>
+<li>No conectar el cable con el radio ya encendido.</li>
+<li>Encender el radio despues de conectar el cable.</li>
+<li>Explicar que algunos firmware no muestran claramente &quot;PROGRAM&quot;, pero cambian comportamiento.</li>
+<li>No tocar botones durante la lectura.</li>
+</ul>
+<p>Frase fuerte:</p>
+<blockquote>
+<p>Este es el punto donde mas gente se queda pegada: el radio parece encendido normal, pero no esta listo para que el CPS lo lea.</p>
+</blockquote>
+<h3>7:00-8:30 - Paso 4: bateria, cable y puerto USB</h3>
+<p>Objetivo: cubrir fallas fisicas sin alargar.</p>
+<p>Grabacion necesaria:</p>
+<ul>
+<li>Mostrar bateria cargada.</li>
+<li>Mostrar cable de programacion vs cable de carga si aplica.</li>
+<li>Mostrar puerto trasero del PC si esta disponible.</li>
+</ul>
+<p>Puntos:</p>
+<ul>
+<li>Bateria sobre 50%.</li>
+<li>Evitar hubs USB al primer intento.</li>
+<li>Probar puerto trasero del PC.</li>
+<li>No usar cable de carga como si fuera cable de programacion.</li>
+</ul>
+<h3>8:30-10:00 - Diagnostico segun cuando falla</h3>
+<p>Objetivo: darle al usuario una regla mental.</p>
+<p>Guion:</p>
+<blockquote>
+<p>Si falla inmediatamente, piensa en driver, COM o cable. Si avanza al 3 o 5 por ciento y se cae, piensa primero en modo de programacion. Si avanza bastante y falla a mitad de camino, revisa bateria, puerto USB o cable inestable.</p>
+</blockquote>
+<p>Tabla verbal:</p>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Sospecha principal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Falla antes de avanzar</td>
+<td>Driver / COM</td>
+</tr>
+<tr>
+<td>Falla en 3-5%</td>
+<td>Modo programacion</td>
+</tr>
+<tr>
+<td>Falla a mitad</td>
+<td>Bateria / USB / cable</td>
+</tr>
+</tbody></table>
+<h3>10:00-11:30 - Cierre tecnico</h3>
+<p>Objetivo: resolver y abrir siguiente video.</p>
+<p>Guion:</p>
+<blockquote>
+<p>Cuando el radio ya lee al 100%, ahi si vale la pena hablar de canales, zonas, talkgroups y codeplug. Si todavia no lee, no tiene sentido tocar BrandMeister ni cambiar mil parametros. Primero hay que lograr comunicacion estable entre PC y radio.</p>
+</blockquote>
+<p>CTA al blog:</p>
+<blockquote>
+<p>Te dejo en la descripcion la guia escrita con el checklist completo para que la tengas abierta mientras pruebas en tu PC.</p>
+</blockquote>
+<p>CTA al siguiente video:</p>
+<blockquote>
+<p>El siguiente video va a ser como programar el DM-1702 desde cero: Radio ID, zonas, canales y talkgroups para Colombia.</p>
+</blockquote>
+<h3>11:30-12:15 - Llamado a comunidad</h3>
+<p>Objetivo: convertir comentarios en conocimiento compartido.</p>
+<p>Guion:</p>
+<blockquote>
+<p>Dejame en comentarios tres datos: que Windows usas, que version del CPS tienes y en que porcentaje te falla la lectura. Con eso podemos ir armando una tabla real de casos para Colombia y Latinoamerica.</p>
+</blockquote>
+<p>Pregunta fija:</p>
+<blockquote>
+<p>Tu error aparece inmediatamente, al 3-5%, o a mitad de lectura?</p>
+</blockquote>
+<p>Esta pregunta es clave porque facilita comentarios concretos, no solo &quot;no me funciona&quot;.</p>
+<hr>
+<h2>4. Checklist de Grabacion</h2>
+<h3>Tomas obligatorias</h3>
+<ul>
+<li>Operador presentando el radio Baofeng DM-1702.</li>
+<li>Primer plano del cable de programacion.</li>
+<li>Pantalla del Administrador de dispositivos.</li>
+<li>Pantalla del CPS en seleccion de puerto COM.</li>
+<li>Radio apagado, cable conectado, radio encendido.</li>
+<li>Intento de lectura desde el CPS.</li>
+<li>Cierre mirando a camara.</li>
+</ul>
+<h3>Tomas opcionales</h3>
+<ul>
+<li>Comparacion cable de carga vs cable de programacion.</li>
+<li>Puerto USB frontal vs trasero.</li>
+<li>Bateria del radio.</li>
+<li>Captura del error <code>Radio Read Fail</code>.</li>
+</ul>
+<h3>Lo que NO debe grabarse en este primer video</h3>
+<ul>
+<li>Explicacion larga de que es DMR.</li>
+<li>Historia completa del canal.</li>
+<li>Venta del pack de codeplugs.</li>
+<li>Tutorial completo de BrandMeister.</li>
+<li>Configuracion profunda de talkgroups.</li>
+</ul>
+<p>Este video debe resolver una sola cosa: que el radio lea correctamente.</p>
+<hr>
+<h2>5. Tecnicas de Comunidad</h2>
+<h3>Antes de grabar</h3>
+<p>Preparar una pregunta principal:</p>
+<blockquote>
+<p>En que porcentaje te falla el Radio Read Fail?</p>
+</blockquote>
+<p>Preparar una promesa de seguimiento:</p>
+<blockquote>
+<p>Voy a revisar los comentarios y actualizar la guia escrita con los casos que se repitan.</p>
+</blockquote>
+<h3>Durante el video</h3>
+<p>Usar preguntas especificas:</p>
+<ul>
+<li>Que version de Windows usas?</li>
+<li>Que CPS tienes instalado?</li>
+<li>El error aparece inmediato o al 3-5%?</li>
+<li>Tu cable aparece como CH340/CH341 o con otro nombre?</li>
+</ul>
+<p>Evitar preguntas genericas como:</p>
+<ul>
+<li>Que opinan?</li>
+<li>Les gusto?</li>
+<li>Dejen comentarios.</li>
+</ul>
+<h3>Despues de publicar</h3>
+<p>Responder los primeros comentarios con diagnostico breve.</p>
+<p>Ejemplo:</p>
+<blockquote>
+<p>Si te falla al 3%, revisa primero el modo de programacion: apaga radio, conecta cable y luego enciende. Si falla inmediato, revisa COM/driver.</p>
+</blockquote>
+<p>Fijar un comentario:</p>
+<blockquote>
+<p>Para ayudarte mejor, comenta con este formato: Windows / version CPS / porcentaje donde falla / nombre del puerto COM.</p>
+</blockquote>
+<hr>
+<h2>6. Descripcion del Video</h2>
+<p>Texto base:</p>
+<pre><code class="language-text">Si tu Baofeng DM-1702 muestra &quot;Radio Read Fail&quot; al intentar leerlo desde el CPS en Windows 10 u 11, en este video revisamos las causas mas comunes: driver CH341/CH340, puerto COM, modo de programacion, bateria, cable y puerto USB.
+
+Guia escrita con checklist completo:
+https://hj6abc.com/blog/error-radio-read-fail-baofeng-dm-1702/
+
+Siguiente paso:
+https://hj6abc.com/blog/programar-baofeng-dm-1702-windows-11/
+
+Comenta con este formato para diagnosticar:
+Windows / version CPS / porcentaje donde falla / nombre del puerto COM
+
+73 de HJ6ABC
+Radioaficion tecnica en espanol desde Colombia.
+</code></pre>
+<hr>
+<h2>7. Comentario Fijado</h2>
+<pre><code class="language-text">Para ayudarte mejor, deja tu caso asi:
+
+1. Windows: 10 u 11
+2. CPS: version instalada
+3. El error aparece: inmediato / 3-5% / mitad de lectura
+4. Puerto COM: como aparece en Administrador de dispositivos
+5. Cable: original o generico
+
+Con esos datos vamos armando una tabla real de fallas del DM-1702 en Colombia y Latinoamerica.
+</code></pre>
+<hr>
+<h2>8. Video Siguiente</h2>
+<p>El segundo video recomendado:</p>
+<p><code>Como programar el Baofeng DM-1702 en Windows 11 paso a paso</code></p>
+<p>Razon:</p>
+<ul>
+<li>El primer video resuelve que el PC lea el radio.</li>
+<li>El segundo enseña que hacer una vez el radio ya lee.</li>
+<li>El tercero puede ser el codeplug Colombia.</li>
+</ul>
+<p>Secuencia inicial del canal:</p>
+<ol>
+<li>Radio Read Fail DM-1702.</li>
+<li>Programar DM-1702 en Windows 11.</li>
+<li>Codeplug DM-1702 Colombia.</li>
+<li>Que es DMR y BrandMeister explicado sin vueltas.</li>
+<li>Antena dipolo 40m medidas exactas.</li>
+</ol>
+<hr>
+<h2>9. Principios YouTube Aplicados</h2>
+<ul>
+<li>Resolver una necesidad concreta desde el primer minuto.</li>
+<li>Ser autentico y tecnico, sin personaje fabricado.</li>
+<li>Invitar comentarios especificos que ayuden a otros usuarios.</li>
+<li>Convertir los comentarios en actualizaciones del blog.</li>
+<li>Mantener consistencia: cada video debe tener su blog correspondiente.</li>
+</ul>
+<p>Fuentes operativas:</p>
+<ul>
+<li>YouTube recomienda autenticidad, comodidad en camara y estrategia consistente para construir base de fans.</li>
+<li>Las funciones de Comunidad y comentarios sirven para continuar conversaciones alrededor del contenido.</li>
+<li>Las guias del canal ayudan a dirigir el tipo de conversacion que quieres recibir.</li>
+</ul>
+
+    <p class="footer-note">Preparado para HJ6ABC. Proyecto: radioafición técnica en español desde Colombia.</p>
+  </main>
+</body>
+</html>

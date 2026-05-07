@@ -1,0 +1,72 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+---
+
+<PageLayout
+  title="Guía de Estudio Examen MinTIC — Ascenso categoría HK — $24.99 USD"
+  description="La primera guía de estudio en español para el examen de ascenso de categoría del MinTIC Colombia (HJ → HK). 120+ páginas + 500 flashcards Anki + 200 preguntas de práctica."
+  wide={false}
+>
+
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border);">
+    <p style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;">
+      SKU003 · Guía de estudio PDF + Anki
+    </p>
+    <h1 style="font-size: clamp(1.5rem, 4vw, 2.2rem); margin-bottom: 1rem; line-height: 1.2;">
+      Guía Examen MinTIC<br />Ascenso Categoría HK
+    </h1>
+    <p style="font-size: 1.05rem; color: var(--fg-soft); line-height: 1.7; max-width: 580px; margin-bottom: 0.75rem;">
+      La primera guía de estudio seria en español para el examen de ascenso del MinTIC.
+      Los documentos oficiales existen pero no están diseñados para estudiar. Esta guía sí.
+    </p>
+    <p style="font-size: 0.88rem; color: var(--fg-soft); line-height: 1.65; max-width: 560px; margin-bottom: 1.5rem; font-family: var(--font-mono); border-left: 3px solid var(--border); padding-left: 0.75rem;">
+      Nota: Material complementario no oficial. No reproduce preguntas exactas del examen.
+      Basado en el temario público del MinTIC.
+    </p>
+    <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+      <p style="font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: var(--accent); margin: 0; line-height: 1;">
+        $24.99 <span style="font-size: 1rem; color: var(--fg-soft);">USD</span>
+      </p>
+      <a href="https://gumroad.com/l/guia-mintic" target="_blank" rel="noopener" style="
+        background: var(--accent); color: var(--color-graphite);
+        font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;
+        text-decoration: none; padding: 0.7rem 1.5rem; border-radius: 3px;
+        border-bottom: 2px solid var(--accent-deep); display: inline-block;
+      ">Comprar y descargar →</a>
+    </div>
+  </section>
+
+  <section style="padding-block: 2rem; border-bottom: 1px solid var(--border);">
+    <h2 style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 1.25rem;">Contenido de la guía (120+ páginas)</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem;">
+      {[
+        'Marco regulatorio colombiano (Ley 1341/2009, resoluciones MinTIC vigentes)',
+        'Teoría de circuitos y electrónica básica',
+        'Propagación de ondas de radio',
+        'Antenas y líneas de transmisión',
+        'Receptores y transmisores',
+        'Modos de operación (SSB, CW, Digital)',
+        'Reglamento internacional (ITU, Regiones)',
+        'Seguridad eléctrica y compatibilidad electromagnética',
+        '200 preguntas de práctica con respuestas explicadas',
+        'Deck Anki: 500 flashcards para repetición espaciada',
+      ].map((item, i) => (
+        <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); flex-shrink: 0; padding-top: 0.15rem;">{String(i+1).padStart(2, '0')}</span>
+          <p style="font-size: 0.85rem; color: var(--fg-soft); margin: 0; line-height: 1.6;">{item}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section style="padding-block: 2.5rem; text-align: center;">
+    <a href="https://gumroad.com/l/guia-mintic" target="_blank" rel="noopener" style="
+      background: var(--accent); color: var(--color-graphite);
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; padding: 0.75rem 2rem; border-radius: 3px;
+      border-bottom: 2px solid var(--accent-deep); display: inline-block;
+    ">Comprar guía — $24.99 USD →</a>
+    <p style="font-size: 0.8rem; color: var(--fg-soft); font-family: var(--font-mono); margin-top: 0.75rem;">PDF + Deck Anki · Descarga inmediata · Solo para Colombia</p>
+  </section>
+
+</PageLayout>

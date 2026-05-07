@@ -1,0 +1,83 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+import Card from '../../components/Card.astro'
+---
+
+<PageLayout
+  title="Herramientas gratuitas para radioaficionados"
+  description="Calculadoras, generadores y paneles gratuitos para antenas HF, propagación y DMR."
+  wide={true}
+>
+
+  <section style="padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--border); max-width: 720px;">
+    <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ok); margin-bottom: 0.75rem;">
+      Herramientas gratuitas
+    </p>
+    <h1 style="font-size: clamp(1.5rem, 4vw, 2.2rem); margin-bottom: 0.75rem;">
+      Herramientas web para radioaficionados
+    </h1>
+    <p style="font-size: 1rem; color: var(--fg-soft); line-height: 1.7; max-width: 600px; margin: 0;">
+      Sin registro, sin pago, sin instalación. Úsalas directamente en el navegador.
+    </p>
+  </section>
+
+  <section style="padding-block: 2.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; max-width: 960px;">
+
+      <Card variant="tool" href="/herramientas/calculadora-antenas/">
+        <p style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ok); margin-bottom: 0.6rem;">
+          HF · Antenas
+        </p>
+        <h2 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--fg);">Calculadora de Antenas</h2>
+        <p style="font-size: 0.85rem; color: var(--fg-soft); line-height: 1.65; margin-bottom: 1rem;">
+          Dipolo, end-fed y vertical de cuarto de onda. Medidas en metros y pies,
+          con factor de velocidad aplicado para alambre de cobre real.
+          Diagrama SVG descargable.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem;">
+          {['80m','40m','20m','17m','15m','10m','2m'].map(b => (
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--fg-soft); border: 1px solid var(--border); padding: 0.1rem 0.4rem; border-radius: 2px;">{b}</span>
+          ))}
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ok); margin: 0;">Abrir calculadora →</p>
+      </Card>
+
+      <Card variant="tool" href="/herramientas/semaforo-propagacion/">
+        <p style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ok); margin-bottom: 0.6rem;">
+          HF · Propagación
+        </p>
+        <h2 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--fg);">Semáforo de Propagación HF</h2>
+        <p style="font-size: 0.85rem; color: var(--fg-soft); line-height: 1.65; margin-bottom: 1rem;">
+          Condiciones actuales de las 6 bandas HF principales. Índice K planetario,
+          flujo solar (SFI) y semáforo verde/amarillo/rojo por banda.
+          Datos NOAA actualizados cada 3 horas.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem;">
+          {['Índice K','SFI','NOAA','Tiempo real'].map(t => (
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--fg-soft); border: 1px solid var(--border); padding: 0.1rem 0.4rem; border-radius: 2px;">{t}</span>
+          ))}
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ok); margin: 0;">Ver semáforo →</p>
+      </Card>
+
+      <Card variant="tool" href="/herramientas/generador-codeplug-dmr/">
+        <p style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ok); margin-bottom: 0.6rem;">
+          DMR · BrandMeister
+        </p>
+        <h2 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--fg);">Generador de Codeplugs DMR</h2>
+        <p style="font-size: 0.85rem; color: var(--fg-soft); line-height: 1.65; margin-bottom: 1rem;">
+          Genera el CSV con las repetidoras BrandMeister activas en Colombia, Venezuela,
+          México, Argentina o España. Compatible con Baofeng DM-1702, TYT MD-380 y Anytone 878.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem;">
+          {['DM-1702','MD-380','Anytone 878','BrandMeister'].map(t => (
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--fg-soft); border: 1px solid var(--border); padding: 0.1rem 0.4rem; border-radius: 2px;">{t}</span>
+          ))}
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ok); margin: 0;">Generar codeplug →</p>
+      </Card>
+
+    </div>
+  </section>
+
+</PageLayout>

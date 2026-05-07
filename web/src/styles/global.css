@@ -1,0 +1,248 @@
+/* ============================================================
+   HJ6ABC · radio — Sistema de diseño "Shack Nocturna"
+   Tailwind CSS 4 + CSS Custom Properties para theming
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* Fuentes self-hosted */
+@import "@fontsource/ibm-plex-serif/400.css";
+@import "@fontsource/ibm-plex-serif/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+/* ============================================================
+   PALETA FIJA — nunca cambia con el tema
+   ============================================================ */
+@theme {
+  /* Modo Día */
+  --color-paper:        #F4EFE6;
+  --color-ink:          #1A1814;
+  --color-ink-soft:     #4A463E;
+  --color-rule:         #C8C0B0;
+  --color-graphite:     #2B2A28;
+  --color-amber:        #D97706;
+  --color-amber-deep:   #92400E;
+  --color-signal-red:   #A8201A;
+  --color-signal-green: #3F6B3A;
+
+  /* Modo Noche */
+  --color-panel:        #0E0F12;
+  --color-panel-raised: #181A1F;
+  --color-panel-rule:   #2A2D34;
+  --color-phosphor:     #7FBF6A;
+  --color-amber-glow:   #F2A93B;
+  --color-text-primary: #E8E2D4;
+  --color-text-dim:     #9A9588;
+  --color-signal-red-n: #E2483D;
+
+  /* Tipografía */
+  --font-display: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-body:    'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Courier New', Courier, monospace;
+
+  /* Escala tipográfica modular 1.25 (mayor tercera) — base 17px */
+  --text-xs:   0.694rem;   /* ~11.8px */
+  --text-sm:   0.833rem;   /* ~14.2px */
+  --text-base: 1.0625rem;  /* 17px */
+  --text-lg:   1.25rem;    /* ~20px  */
+  --text-xl:   1.563rem;   /* ~25px  */
+  --text-2xl:  1.953rem;   /* ~31px  */
+  --text-3xl:  2.441rem;   /* ~39px  */
+  --text-4xl:  3.052rem;   /* ~49px  */
+
+  --leading-tight:  1.4;
+  --leading-prose:  1.65;
+}
+
+/* ============================================================
+   TOKENS SEMÁNTICOS — cambian con el tema
+   ============================================================ */
+:root {
+  --bg:          var(--color-paper);
+  --bg-surface:  #FFFCF7;
+  --fg:          var(--color-ink);
+  --fg-soft:     var(--color-ink-soft);
+  --border:      var(--color-rule);
+  --nav-bg:      var(--color-graphite);
+  --nav-fg:      var(--color-paper);
+  --accent:      var(--color-amber);
+  --accent-deep: var(--color-amber-deep);
+  --danger:      var(--color-signal-red);
+  --ok:          var(--color-signal-green);
+  --code-bg:     #EDE8DF;
+}
+
+[data-theme="night"] {
+  --bg:          var(--color-panel);
+  --bg-surface:  var(--color-panel-raised);
+  --fg:          var(--color-text-primary);
+  --fg-soft:     var(--color-text-dim);
+  --border:      var(--color-panel-rule);
+  --nav-bg:      var(--color-panel);
+  --nav-fg:      var(--color-text-primary);
+  --accent:      var(--color-amber-glow);
+  --accent-deep: var(--color-amber);
+  --danger:      var(--color-signal-red-n);
+  --ok:          var(--color-phosphor);
+  --code-bg:     #131518;
+}
+
+/* ============================================================
+   RESET Y BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: var(--leading-prose);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   TIPOGRAFÍA ESTRUCTURAL
+   ============================================================ */
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--fg);
+}
+
+h3, h4, h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  color: var(--fg);
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+
+p {
+  line-height: var(--leading-prose);
+  margin-block-end: 1em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--accent-deep);
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+code:not(pre > code) {
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  color: var(--fg);
+}
+
+pre {
+  background: var(--code-bg);
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+strong { font-weight: 600; }
+
+blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+  margin-left: 0;
+  color: var(--fg-soft);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin-block: 2rem;
+}
+
+/* ============================================================
+   TABLAS TÉCNICAS — estilo ARRL Handbook
+   ============================================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+thead tr {
+  background: var(--nav-bg);
+  color: var(--nav-fg);
+}
+
+thead th {
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--code-bg);
+}
+
+tbody td {
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+/* ============================================================
+   UTILIDADES SEMÁNTICAS PERSONALIZADAS
+   ============================================================ */
+@layer utilities {
+  .callsign {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--fg);
+  }
+
+  .prose-content {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}

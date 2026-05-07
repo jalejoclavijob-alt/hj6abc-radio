@@ -1,0 +1,23 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+const updated = new Date('2026-05-01')
+---
+<PageLayout title="Política de Privacidad — HJ6ABC" description="Política de privacidad y tratamiento de datos personales de hj6abc.com. Cumplimiento Ley 1581/2012 Colombia." noindex={true} wide={false}>
+  <section style="padding-block:2rem 1rem;"><p style="font-family:var(--font-mono);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.5rem;">Legal</p><h1 style="font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:0.5rem;">Política de Privacidad</h1><p style="font-family:var(--font-mono);font-size:0.78rem;color:var(--fg-soft);">Última actualización: {updated.toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'})}</p></section>
+  <hr style="border-color:var(--border);margin-block:1.5rem;"/>
+  <article style="max-width:680px;font-size:0.95rem;line-height:1.75;color:var(--fg);">
+    <h2 style="font-size:1.1rem;margin-top:2rem;">1. Responsable del tratamiento</h2>
+    <p>El responsable del tratamiento de datos personales es el operador del sitio hj6abc.com. Contacto: <a href="mailto:j.alejoclavijob@gmail.com">j.alejoclavijob@gmail.com</a>.</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">2. Datos que recopilamos</h2>
+    <p><strong>Datos proporcionados voluntariamente</strong>: dirección de correo electrónico cuando el usuario se suscribe al boletín o realiza una compra.</p>
+    <p><strong>Datos de navegación</strong>: el sitio usa Google Analytics 4 y/o Plausible para analytics anónimos (página visitada, tiempo en sitio, fuente de tráfico). No se usan cookies de terceros con fines publicitarios.</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">3. Finalidad del tratamiento</h2>
+    <p>Los correos electrónicos se usan exclusivamente para el envío del boletín de contenido técnico y para la entrega de productos digitales comprados. No se ceden a terceros ni se usan para publicidad de terceras partes.</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">4. Derechos del titular</h2>
+    <p>De acuerdo con la Ley 1581 de 2012 de Colombia (Habeas Data), el titular de los datos tiene derecho a conocer, actualizar, rectificar y suprimir sus datos personales. Para ejercer estos derechos, escriba a <a href="mailto:j.alejoclavijob@gmail.com">j.alejoclavijob@gmail.com</a> indicando en el asunto "Derechos ARCO".</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">5. Cookies</h2>
+    <p>El sitio usa cookies estrictamente necesarias para el funcionamiento (tema día/noche) y cookies de analytics anónimos. No se usan cookies de seguimiento cross-site ni cookies publicitarias.</p>
+    <h2 style="font-size:1.1rem;margin-top:2rem;">6. Baja del boletín</h2>
+    <p>Cada correo del boletín incluye un enlace de baja en la parte inferior. También puede solicitar la baja escribiendo a <a href="mailto:j.alejoclavijob@gmail.com">j.alejoclavijob@gmail.com</a>.</p>
+  </article>
+</PageLayout>

@@ -1,0 +1,214 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+---
+
+<PageLayout
+  title="Semáforo de Propagación HF — Condiciones actuales de bandas"
+  description="Condiciones de propagación HF en tiempo real: índice K, flujo solar SFI y semáforo de las 6 bandas principales basado en datos NOAA."
+  wide={false}
+>
+
+  <section style="padding-block: 2rem 1rem;">
+    <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ok); margin-bottom: 0.5rem;">
+      Herramienta gratuita · Propagación
+    </p>
+    <h1 style="font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 0.75rem;">Semáforo de Propagación HF</h1>
+    <p style="color: var(--fg-soft); line-height: 1.7; font-size: 0.95rem; margin-bottom: 0;">
+      Condiciones actuales de las 6 bandas HF principales, basadas en datos en tiempo real de NOAA.
+      Datos actualizados cada 3 horas.
+    </p>
+  </section>
+
+  <hr style="border-color: var(--border); margin-block: 1.5rem;" />
+
+  <!-- Indicadores principales -->
+  <div style="
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  ">
+    <div id="kindex-card" style="background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;padding:1.25rem;text-align:center;">
+      <p style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.5rem;">Índice K</p>
+      <p id="kindex-val" style="font-family:var(--font-mono);font-size:2.5rem;font-weight:700;color:var(--accent);margin:0;line-height:1;">—</p>
+      <p id="kindex-label" style="font-size:0.8rem;color:var(--fg-soft);margin:0.3rem 0 0;">Cargando…</p>
+    </div>
+    <div id="sfi-card" style="background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;padding:1.25rem;text-align:center;">
+      <p style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.5rem;">SFI (Flujo solar)</p>
+      <p id="sfi-val" style="font-family:var(--font-mono);font-size:2.5rem;font-weight:700;color:var(--accent);margin:0;line-height:1;">—</p>
+      <p id="sfi-label" style="font-size:0.8rem;color:var(--fg-soft);margin:0.3rem 0 0;">Cargando…</p>
+    </div>
+    <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;padding:1.25rem;text-align:center;">
+      <p style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.5rem;">Actualización</p>
+      <p id="update-time" style="font-family:var(--font-mono);font-size:1rem;font-weight:700;color:var(--fg);margin:0;line-height:1.2;">—</p>
+      <p style="font-size:0.8rem;color:var(--fg-soft);margin:0.3rem 0 0;">UTC</p>
+    </div>
+  </div>
+
+  <!-- Semáforo de bandas -->
+  <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin-bottom:1.5rem;">
+    <h2 style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:1.25rem;">
+      Estado de bandas HF
+    </h2>
+    <div id="band-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.75rem;">
+      <!-- Generado por JS -->
+    </div>
+  </div>
+
+  <!-- Alertas activas -->
+  <div id="alerts-section" style="margin-bottom:1.5rem;display:none;">
+    <div style="background:var(--bg-surface);border:1px solid var(--danger);border-left:3px solid var(--danger);border-radius:4px;padding:1.25rem;">
+      <p style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--danger);margin-bottom:0.5rem;">⚡ Alertas activas NOAA</p>
+      <div id="alerts-list" style="font-size:0.85rem;color:var(--fg-soft);line-height:1.65;"></div>
+    </div>
+  </div>
+
+  <!-- Guía de interpretación -->
+  <details style="background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;margin-bottom:2rem;">
+    <summary style="padding:1rem;cursor:pointer;font-size:0.9rem;font-weight:600;color:var(--fg);">
+      ¿Cómo interpretar estos indicadores?
+    </summary>
+    <div style="padding:0 1rem 1rem;border-top:1px solid var(--border);padding-top:1rem;">
+      <p style="font-size:0.88rem;color:var(--fg-soft);line-height:1.7;margin-bottom:0.75rem;">
+        <strong style="color:var(--fg);">Índice K</strong>: Mide la actividad geomagnética en una escala de 0 a 9.
+        K 0-2 = condiciones excelentes para DX. K 3 = degradación leve en bandas altas. K 4+ = tormenta geomagnética, bandas polares afectadas. K 5+ = posible blackout en HF.
+      </p>
+      <p style="font-size:0.88rem;color:var(--fg-soft);line-height:1.7;margin-bottom:0.75rem;">
+        <strong style="color:var(--fg);">SFI (Solar Flux Index)</strong>: Mide la actividad solar en 10.7 cm.
+        SFI &lt; 80 = actividad solar mínima, bandas altas (15m, 10m) cerradas. SFI 80-120 = actividad moderada, 20m y 17m activas. SFI &gt; 150 = alta actividad solar, 10m y 6m pueden abrirse.
+      </p>
+      <p style="font-size:0.88rem;color:var(--fg-soft);line-height:1.7;margin:0;">
+        <strong style="color:var(--fg);">Semáforo de bandas</strong>: Verde = condiciones buenas para DX.
+        Amarillo = condiciones marginales, posible pero con dificultades. Rojo = banda probablemente cerrada o con mucho ruido. Las estimaciones son promedios globales; las condiciones locales pueden variar.
+      </p>
+    </div>
+  </details>
+
+</PageLayout>
+
+<script>
+interface NOAAKIndex {
+  time_tag: string
+  kp: number
+}
+
+interface NOAASFI {
+  time_tag: string
+  flux: number
+}
+
+const BANDS = [
+  { name: '80m', freq: 3.7, minSFI: 50, maxK: 4 },
+  { name: '40m', freq: 7.1, minSFI: 60, maxK: 4 },
+  { name: '20m', freq: 14.2, minSFI: 75, maxK: 3 },
+  { name: '17m', freq: 18.1, minSFI: 90, maxK: 3 },
+  { name: '15m', freq: 21.2, minSFI: 100, maxK: 2 },
+  { name: '10m', freq: 28.5, minSFI: 130, maxK: 2 },
+]
+
+function getBandStatus(sfi: number, kp: number, band: typeof BANDS[0]): 'good' | 'fair' | 'poor' {
+  if (kp > band.maxK + 1) return 'poor'
+  if (sfi < band.minSFI - 20 || kp > band.maxK) return 'poor'
+  if (sfi < band.minSFI || kp === band.maxK) return 'fair'
+  return 'good'
+}
+
+function statusColor(s: 'good' | 'fair' | 'poor'): string {
+  return s === 'good' ? 'var(--ok)' : s === 'fair' ? 'var(--accent)' : 'var(--danger)'
+}
+
+function statusLabel(s: 'good' | 'fair' | 'poor'): string {
+  return s === 'good' ? 'Buenas' : s === 'fair' ? 'Marginales' : 'Cerrada'
+}
+
+function kLabel(k: number): string {
+  if (k <= 1) return 'Tranquilo'
+  if (k <= 2) return 'Muy activo'
+  if (k <= 3) return 'Moderado'
+  if (k <= 4) return 'Activo'
+  if (k <= 5) return 'Tormenta menor'
+  return 'Tormenta severa'
+}
+
+function sfiLabel(sfi: number): string {
+  if (sfi < 80) return 'Mínimo solar'
+  if (sfi < 100) return 'Bajo'
+  if (sfi < 130) return 'Moderado'
+  if (sfi < 160) return 'Alto'
+  return 'Muy alto'
+}
+
+function kColor(k: number): string {
+  if (k <= 2) return 'var(--ok)'
+  if (k <= 3) return 'var(--accent)'
+  return 'var(--danger)'
+}
+
+async function fetchData() {
+  let kp = 2, sfi = 100
+
+  try {
+    // Índice K
+    const kResp = await fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json')
+    if (kResp.ok) {
+      const kData: NOAAKIndex[] = await kResp.json()
+      if (kData.length > 0) {
+        kp = kData[kData.length - 1].kp ?? 2
+        const timeTag = kData[kData.length - 1].time_tag
+        const d = new Date(timeTag)
+        document.getElementById('update-time')!.textContent =
+          d.toISOString().slice(11, 16)
+      }
+    }
+  } catch {}
+
+  try {
+    // SFI
+    const sfiResp = await fetch('https://services.swpc.noaa.gov/json/f107_cm_flux.json')
+    if (sfiResp.ok) {
+      const sfiData: NOAASFI[] = await sfiResp.json()
+      if (sfiData.length > 0) {
+        sfi = sfiData[sfiData.length - 1].flux ?? 100
+      }
+    }
+  } catch {}
+
+  // Actualizar UI
+  const kEl = document.getElementById('kindex-val')!
+  kEl.textContent = kp.toFixed(1)
+  kEl.style.color = kColor(kp)
+  document.getElementById('kindex-label')!.textContent = kLabel(kp)
+
+  const sfiEl = document.getElementById('sfi-val')!
+  sfiEl.textContent = Math.round(sfi).toString()
+  document.getElementById('sfi-label')!.textContent = sfiLabel(sfi)
+
+  // Banda grid
+  const grid = document.getElementById('band-grid')!
+  grid.innerHTML = BANDS.map(band => {
+    const status = getBandStatus(sfi, kp, band)
+    const color = statusColor(status)
+    return `
+      <div style="
+        background:var(--bg);
+        border:2px solid ${color};
+        border-radius:4px;
+        padding:0.85rem;
+        text-align:center;
+      ">
+        <p style="font-family:var(--font-mono);font-size:1rem;font-weight:700;color:var(--fg);margin-bottom:0.2rem;">${band.name}</p>
+        <p style="font-family:var(--font-mono);font-size:0.7rem;color:var(--fg-soft);margin-bottom:0.5rem;">${band.freq} MHz</p>
+        <div style="
+          width:14px;height:14px;border-radius:50%;
+          background:${color};
+          margin:0 auto 0.4rem;
+          box-shadow:0 0 6px ${color};
+        "></div>
+        <p style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:${color};margin:0;">${statusLabel(status)}</p>
+      </div>
+    `
+  }).join('')
+}
+
+document.addEventListener('DOMContentLoaded', fetchData)
+</script>

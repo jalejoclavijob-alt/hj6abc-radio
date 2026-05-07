@@ -1,0 +1,52 @@
+---
+// Sin props — lee y escribe localStorage + data-theme en <html>
+---
+
+<button
+  id="theme-toggle"
+  aria-label="Alternar modo día / noche"
+  title="Alternar modo día / noche"
+  style="
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--nav-fg);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    white-space: nowrap;
+  "
+>
+  <span id="theme-icon" aria-hidden="true">☀</span>
+  <span id="theme-label">DÍA</span>
+</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle') as HTMLButtonElement
+  const icon = document.getElementById('theme-icon') as HTMLSpanElement
+  const label = document.getElementById('theme-label') as HTMLSpanElement
+
+  function getTheme(): 'day' | 'night' {
+    return (document.documentElement.getAttribute('data-theme') as 'day' | 'night') ?? 'day'
+  }
+
+  function applyTheme(theme: 'day' | 'night') {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('theme', theme)
+    icon.textContent = theme === 'night' ? '⬡' : '☀'
+    label.textContent = theme === 'night' ? 'NOCHE' : 'DÍA'
+  }
+
+  // Inicializar label según el tema actual
+  applyTheme(getTheme())
+
+  btn.addEventListener('click', () => {
+    applyTheme(getTheme() === 'day' ? 'night' : 'day')
+  })
+</script>

@@ -1,0 +1,556 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro'
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Calculadora de Antenas HF',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  url: 'https://hj6abc.com/herramientas/calculadora-antenas/',
+  description: 'Calculadora web para estimar medidas de dipolos, end-fed y verticales de radioaficion.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD'
+  },
+  author: {
+    '@type': 'Person',
+    name: 'HJ6ABC',
+    url: 'https://hj6abc.com/sobre-hj6abc/'
+  }
+}
+---
+
+<PageLayout
+  title="Calculadora de Antenas HF — Dipolo, End-Fed y Vertical"
+  description="Calcula las medidas exactas de tu dipolo, end-fed half-wave o vertical de cuarto de onda para cualquier frecuencia de 1.8 a 450 MHz. Con diagrama SVG descargable."
+  schema={toolSchema}
+  wide={false}
+>
+
+  <section style="padding-block: 2rem 1rem;">
+    <p style="
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ok);
+      margin-bottom: 0.5rem;
+    ">Herramienta gratuita · HF</p>
+    <h1 style="font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 0.75rem;">
+      Calculadora de Antenas
+    </h1>
+    <p style="color: var(--fg-soft); line-height: 1.7; margin-bottom: 0; font-size: 0.95rem;">
+      Ingresa la frecuencia objetivo y el tipo de antena. La calculadora aplica el factor de velocidad
+      correcto para alambre de cobre aislado y te entrega las medidas en metros y pies.
+    </p>
+  </section>
+
+  <hr style="border-color: var(--border); margin-block: 1.5rem;" />
+
+  <!-- Calculadora -->
+  <div id="calc-app" style="margin-bottom: 2.5rem;">
+
+    <!-- Controles -->
+    <div style="
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    ">
+
+      <!-- Tipo de antena -->
+      <div style="margin-bottom: 1.25rem;">
+        <label style="
+          display: block;
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: var(--fg-soft);
+          margin-bottom: 0.5rem;
+        ">Tipo de antena</label>
+        <div id="antenna-type-btns" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          {[
+            { id: 'dipole', label: 'Dipolo λ/2' },
+            { id: 'endfed', label: 'End-Fed λ/2' },
+            { id: 'vertical', label: 'Vertical λ/4' },
+          ].map(({ id, label }) => (
+            <button
+              data-type={id}
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.82rem;
+                padding: 0.5rem 1rem;
+                border: 1px solid var(--border);
+                border-radius: 3px;
+                background: var(--bg);
+                color: var(--fg);
+                cursor: pointer;
+                transition: all 0.15s;
+              "
+            >{label}</button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Frecuencia -->
+      <div style="margin-bottom: 1.25rem;">
+        <label
+          for="freq-input"
+          style="
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--fg-soft);
+            margin-bottom: 0.5rem;
+          "
+        >Frecuencia (MHz)</label>
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <input
+            id="freq-input"
+            type="number"
+            min="1.8"
+            max="450"
+            step="0.001"
+            value="7.100"
+            style="
+              font-family: var(--font-mono);
+              font-size: 1.1rem;
+              padding: 0.5rem 0.75rem;
+              border: 1px solid var(--border);
+              border-radius: 3px;
+              background: var(--bg);
+              color: var(--fg);
+              width: 130px;
+            "
+          />
+          <input
+            id="freq-slider"
+            type="range"
+            min="1.8"
+            max="450"
+            step="0.001"
+            value="7.100"
+            style="flex: 1; min-width: 150px; accent-color: var(--accent);"
+          />
+        </div>
+      </div>
+
+      <!-- Atajos de banda -->
+      <div>
+        <p style="
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: var(--fg-soft);
+          margin-bottom: 0.5rem;
+        ">Bandas rápidas</p>
+        <div id="band-shortcuts" style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+          {[
+            { label: '80m', freq: 3.700 },
+            { label: '40m', freq: 7.100 },
+            { label: '30m', freq: 10.125 },
+            { label: '20m', freq: 14.200 },
+            { label: '17m', freq: 18.118 },
+            { label: '15m', freq: 21.200 },
+            { label: '12m', freq: 24.940 },
+            { label: '10m', freq: 28.500 },
+            { label: '6m', freq: 50.200 },
+            { label: '2m', freq: 144.200 },
+            { label: '70cm', freq: 432.200 },
+          ].map(({ label, freq }) => (
+            <button
+              data-freq={freq}
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.72rem;
+                padding: 0.2rem 0.6rem;
+                border: 1px solid var(--border);
+                border-radius: 2px;
+                background: var(--code-bg);
+                color: var(--fg-soft);
+                cursor: pointer;
+              "
+            >{label}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultados -->
+    <div id="results" style="
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    ">
+      <h2 id="result-title" style="
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--fg-soft);
+        margin-bottom: 1rem;
+      ">Medidas calculadas</h2>
+
+      <div id="result-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+      </div>
+
+      <div id="result-notes" style="
+        font-size: 0.83rem;
+        color: var(--fg-soft);
+        line-height: 1.65;
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+      "></div>
+    </div>
+
+    <!-- Diagrama SVG -->
+    <div style="
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    ">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: var(--fg-soft);
+          margin: 0;
+        ">Diagrama</h2>
+        <button id="download-svg" style="
+          font-family: var(--font-mono);
+          font-size: 0.75rem;
+          padding: 0.3rem 0.8rem;
+          border: 1px solid var(--border);
+          border-radius: 2px;
+          background: var(--bg);
+          color: var(--fg-soft);
+          cursor: pointer;
+        ">Descargar SVG</button>
+      </div>
+      <div id="svg-container" style="overflow-x: auto;"></div>
+    </div>
+
+  </div>
+
+  <!-- Sección de notas técnicas -->
+  <section style="margin-bottom: 3rem;">
+    <h2 style="font-size: 1.1rem; margin-bottom: 1rem;">Notas técnicas</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      {[
+        {
+          q: '¿Por qué el resultado es más corto que λ/2 teórico?',
+          a: 'La fórmula teórica (150/f para λ/2) asume espacio libre. El alambre de cobre aislado tiene un factor de velocidad de ~0.97 y la capacitancia con el entorno acorta la resonancia. Esta calculadora aplica un factor de 143/f para λ/2, que es el valor empírico más usado en la práctica.',
+        },
+        {
+          q: '¿Cuánto extra debo cortar para ajuste?',
+          a: 'Corta siempre 5-10 cm extra por brazo. La longitud calculada es el punto de resonancia teórico; la altura de instalación, el tipo de suelo y el entorno próximo varían la resonancia real. Siempre es más fácil acortar que alargar.',
+        },
+        {
+          q: '¿Para qué sirve el End-Fed (EFHW)?',
+          a: 'La antena end-fed de media onda se alimenta en un extremo en lugar del centro, lo que la hace ideal cuando no puedes colocar el coaxial en el punto central de la antena. Requiere un transformador 49:1 en el punto de alimentación para adaptar la alta impedancia (~2500Ω) al coaxial de 50Ω.',
+        },
+        {
+          q: '¿El vertical de λ/4 necesita radiales?',
+          a: 'Sí. Un vertical de cuarto de onda sin plano de tierra es una antena de muy baja eficiencia. Necesita mínimo 4 radiales (mejor 16-32) de la misma longitud calculada, tendidos horizontalmente desde la base o enterrados en el suelo.',
+        },
+      ].map(({ q, a }) => (
+        <details style="
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          border-radius: 4px;
+          padding: 0;
+          overflow: hidden;
+        ">
+          <summary style="
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--fg);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          ">
+            {q}
+            <span style="font-family: var(--font-mono); color: var(--accent); flex-shrink: 0; margin-left: 0.5rem;">+</span>
+          </summary>
+          <p style="
+            padding: 0 1rem 0.85rem;
+            font-size: 0.88rem;
+            color: var(--fg-soft);
+            line-height: 1.7;
+            margin: 0;
+            border-top: 1px solid var(--border);
+            padding-top: 0.75rem;
+          ">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+</PageLayout>
+
+<script>
+// ============================================================
+// Calculadora de Antenas HF — JS puro, sin dependencias
+// ============================================================
+
+type AntennaType = 'dipole' | 'endfed' | 'vertical'
+
+interface AntennaResult {
+  label: string
+  valueM: number
+  valueFt: number
+  note?: string
+}
+
+// Factor de velocidad para alambre de cobre aislado calibre 14-12 AWG
+const VF = 0.97
+
+function calcDipole(freqMhz: number) {
+  const totalM = (143 * VF) / freqMhz
+  const armM = totalM / 2
+  return {
+    type: 'Dipolo de media onda (λ/2)',
+    results: [
+      { label: 'Longitud total', valueM: totalM, valueFt: totalM * 3.28084 },
+      { label: 'Cada brazo', valueM: armM, valueFt: armM * 3.28084, note: 'Cortar 5 cm largo para ajuste' },
+    ] as AntennaResult[],
+    notes: `Frecuencia de resonancia: ${freqMhz} MHz · Impedancia en el centro: ~73 Ω · Conectar coaxial 50 Ω con balun 1:1 en el centro.`,
+  }
+}
+
+function calcEndfed(freqMhz: number) {
+  const totalM = (143 * VF) / freqMhz
+  return {
+    type: 'End-Fed de media onda (EFHW)',
+    results: [
+      { label: 'Longitud total', valueM: totalM, valueFt: totalM * 3.28084, note: 'Cortar 8 cm largo para ajuste' },
+    ] as AntennaResult[],
+    notes: `Frecuencia de resonancia: ${freqMhz} MHz · Impedancia en el extremo: ~2500 Ω · Requiere transformador 49:1 en el punto de alimentación.`,
+  }
+}
+
+function calcVertical(freqMhz: number) {
+  const lengthM = (71.5 * VF) / freqMhz
+  return {
+    type: 'Vertical de cuarto de onda (λ/4)',
+    results: [
+      { label: 'Elemento vertical', valueM: lengthM, valueFt: lengthM * 3.28084, note: 'Cortar 5 cm largo para ajuste' },
+      { label: 'Cada radial', valueM: lengthM, valueFt: lengthM * 3.28084, note: 'Mínimo 4 radiales recomendados' },
+    ] as AntennaResult[],
+    notes: `Frecuencia de resonancia: ${freqMhz} MHz · Impedancia en la base: ~36 Ω · Usar transformador 1:1 o línea de λ/4 para adaptar a 50 Ω.`,
+  }
+}
+
+function fmt(n: number, decimals = 2): string {
+  return n.toFixed(decimals)
+}
+
+function generateSVG(type: AntennaType, freqMhz: number): string {
+  const totalM = (143 * VF) / freqMhz
+  const armM = totalM / 2
+  const vertM = (71.5 * VF) / freqMhz
+  const isDark = document.documentElement.getAttribute('data-theme') === 'night'
+  const fg = isDark ? '#E8E2D4' : '#1A1814'
+  const fgSoft = isDark ? '#9A9588' : '#4A463E'
+  const accent = isDark ? '#F2A93B' : '#D97706'
+  const border = isDark ? '#2A2D34' : '#C8C0B0'
+  const bg = isDark ? '#181A1F' : '#FFFCF7'
+  const mono = 'JetBrains Mono, Courier New, monospace'
+
+  if (type === 'dipole') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200" style="max-width:100%;font-family:${mono};">
+  <rect width="560" height="200" fill="${bg}" rx="4"/>
+  <!-- Texto título -->
+  <text x="280" y="22" text-anchor="middle" font-size="11" fill="${fgSoft}" font-weight="700" letter-spacing="1">DIPOLO λ/2 — ${freqMhz} MHz</text>
+  <!-- Línea de tierra / soporte -->
+  <line x1="270" y1="55" x2="270" y2="145" stroke="${border}" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Brazo izquierdo -->
+  <line x1="270" y1="100" x2="60" y2="100" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+  <!-- Brazo derecho -->
+  <line x1="270" y1="100" x2="480" y2="100" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+  <!-- Punto de alimentación -->
+  <circle cx="270" cy="100" r="6" fill="${accent}"/>
+  <text x="270" y="125" text-anchor="middle" font-size="10" fill="${fgSoft}">Balun 1:1</text>
+  <text x="270" y="137" text-anchor="middle" font-size="9" fill="${fgSoft}">50 Ω coaxial</text>
+  <!-- Aislador izquierdo -->
+  <rect x="50" y="94" width="12" height="12" rx="2" fill="${bg}" stroke="${border}" stroke-width="1.5"/>
+  <!-- Aislador derecho -->
+  <rect x="498" y="94" width="12" height="12" rx="2" fill="${bg}" stroke="${border}" stroke-width="1.5"/>
+  <!-- Etiqueta brazo izquierdo -->
+  <text x="165" y="88" text-anchor="middle" font-size="11" fill="${fg}" font-weight="700">${fmt(armM)} m</text>
+  <text x="165" y="100" text-anchor="middle" font-size="9" fill="${fgSoft}">${fmt(armM * 3.28084)} ft</text>
+  <!-- Etiqueta brazo derecho -->
+  <text x="375" y="88" text-anchor="middle" font-size="11" fill="${fg}" font-weight="700">${fmt(armM)} m</text>
+  <text x="375" y="100" text-anchor="middle" font-size="9" fill="${fgSoft}">${fmt(armM * 3.28084)} ft</text>
+  <!-- Etiqueta total -->
+  <line x1="60" y1="158" x2="480" y2="158" stroke="${border}" stroke-width="1"/>
+  <line x1="60" y1="153" x2="60" y2="163" stroke="${border}" stroke-width="1"/>
+  <line x1="480" y1="153" x2="480" y2="163" stroke="${border}" stroke-width="1"/>
+  <text x="270" y="175" text-anchor="middle" font-size="11" fill="${fg}" font-weight="700">Total: ${fmt(totalM)} m / ${fmt(totalM * 3.28084)} ft</text>
+</svg>`
+  }
+
+  if (type === 'endfed') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180" style="max-width:100%;font-family:${mono};">
+  <rect width="560" height="180" fill="${bg}" rx="4"/>
+  <text x="280" y="22" text-anchor="middle" font-size="11" fill="${fgSoft}" font-weight="700" letter-spacing="1">END-FED λ/2 — ${freqMhz} MHz</text>
+  <!-- Alambre -->
+  <line x1="60" y1="90" x2="490" y2="90" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+  <!-- Transformador 49:1 -->
+  <rect x="48" y="78" width="24" height="24" rx="2" fill="${bg}" stroke="${accent}" stroke-width="2"/>
+  <text x="60" y="94" text-anchor="middle" font-size="8" fill="${accent}" font-weight="700">49:1</text>
+  <text x="60" y="120" text-anchor="middle" font-size="9" fill="${fgSoft}">50 Ω coaxial</text>
+  <!-- Aislador extremo -->
+  <rect x="486" y="84" width="12" height="12" rx="2" fill="${bg}" stroke="${border}" stroke-width="1.5"/>
+  <!-- Etiqueta longitud -->
+  <text x="275" y="72" text-anchor="middle" font-size="12" fill="${fg}" font-weight="700">${fmt(totalM)} m</text>
+  <text x="275" y="84" text-anchor="middle" font-size="10" fill="${fgSoft}">${fmt(totalM * 3.28084)} ft</text>
+  <line x1="60" y1="140" x2="490" y2="140" stroke="${border}" stroke-width="1"/>
+  <line x1="60" y1="135" x2="60" y2="145" stroke="${border}" stroke-width="1"/>
+  <line x1="490" y1="135" x2="490" y2="145" stroke="${border}" stroke-width="1"/>
+  <text x="275" y="160" text-anchor="middle" font-size="10" fill="${fgSoft}">Impedancia extremo activo: ~2500 Ω → transformador 49:1 → 50 Ω</text>
+</svg>`
+  }
+
+  // vertical
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280" style="max-width:100%;font-family:${mono};">
+  <rect width="400" height="280" fill="${bg}" rx="4"/>
+  <text x="200" y="22" text-anchor="middle" font-size="11" fill="${fgSoft}" font-weight="700" letter-spacing="1">VERTICAL λ/4 — ${freqMhz} MHz</text>
+  <!-- Elemento vertical -->
+  <line x1="200" y1="180" x2="200" y2="50" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+  <!-- Plano de tierra / base -->
+  <line x1="80" y1="185" x2="320" y2="185" stroke="${border}" stroke-width="2"/>
+  <!-- Radiales -->
+  <line x1="200" y1="185" x2="80" y2="220" stroke="${fgSoft}" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="200" y1="185" x2="320" y2="220" stroke="${fgSoft}" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="200" y1="185" x2="120" y2="240" stroke="${fgSoft}" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="200" y1="185" x2="280" y2="240" stroke="${fgSoft}" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <!-- Punto de alimentación -->
+  <circle cx="200" cy="185" r="5" fill="${accent}"/>
+  <!-- Etiqueta elemento -->
+  <text x="225" y="120" font-size="12" fill="${fg}" font-weight="700">${fmt(vertM)} m</text>
+  <text x="225" y="132" font-size="9" fill="${fgSoft}">${fmt(vertM * 3.28084)} ft</text>
+  <!-- Etiqueta radiales -->
+  <text x="285" y="212" font-size="9" fill="${fgSoft}">Radiales: ${fmt(vertM)} m c/u</text>
+  <text x="200" y="265" text-anchor="middle" font-size="9" fill="${fgSoft}">Mínimo 4 radiales · Impedancia base ~36 Ω</text>
+</svg>`
+}
+
+// ============================================================
+// Estado de la app
+// ============================================================
+
+let currentType: AntennaType = 'dipole'
+let currentFreq = 7.100
+
+function render() {
+  const calc = currentType === 'dipole' ? calcDipole(currentFreq)
+    : currentType === 'endfed' ? calcEndfed(currentFreq)
+    : calcVertical(currentFreq)
+
+  // Actualizar grid de resultados
+  const grid = document.getElementById('result-grid')!
+  grid.innerHTML = calc.results.map(r => `
+    <div style="background:var(--code-bg);border:1px solid var(--border);border-radius:4px;padding:1rem;">
+      <p style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-soft);margin-bottom:0.35rem;">${r.label}</p>
+      <p style="font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--accent);margin-bottom:0.1rem;line-height:1;">${fmt(r.valueM)} m</p>
+      <p style="font-family:var(--font-mono);font-size:0.88rem;color:var(--fg-soft);margin-bottom:${r.note ? '0.35rem' : '0'};">${fmt(r.valueFt)} ft</p>
+      ${r.note ? `<p style="font-size:0.75rem;color:var(--ok);font-family:var(--font-mono);margin:0;">⚑ ${r.note}</p>` : ''}
+    </div>
+  `).join('')
+
+  // Notas
+  document.getElementById('result-notes')!.textContent = calc.notes
+
+  // SVG
+  document.getElementById('svg-container')!.innerHTML = generateSVG(currentType, currentFreq)
+}
+
+function setFreq(f: number) {
+  currentFreq = Math.max(1.8, Math.min(450, f))
+  const input = document.getElementById('freq-input') as HTMLInputElement
+  const slider = document.getElementById('freq-slider') as HTMLInputElement
+  input.value = currentFreq.toString()
+  slider.value = currentFreq.toString()
+  render()
+}
+
+function setType(t: AntennaType) {
+  currentType = t
+  document.querySelectorAll<HTMLButtonElement>('[data-type]').forEach(btn => {
+    const active = btn.dataset.type === t
+    btn.style.background = active ? 'var(--accent)' : 'var(--bg)'
+    btn.style.color = active ? 'var(--color-graphite)' : 'var(--fg)'
+    btn.style.borderColor = active ? 'var(--accent)' : 'var(--border)'
+    btn.style.fontWeight = active ? '700' : '400'
+  })
+  render()
+}
+
+// ============================================================
+// Event listeners
+// ============================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Tipo de antena
+  document.querySelectorAll<HTMLButtonElement>('[data-type]').forEach(btn => {
+    btn.addEventListener('click', () => setType(btn.dataset.type as AntennaType))
+  })
+
+  // Input numérico
+  const freqInput = document.getElementById('freq-input') as HTMLInputElement
+  freqInput.addEventListener('input', () => {
+    const v = parseFloat(freqInput.value)
+    if (!isNaN(v)) setFreq(v)
+  })
+
+  // Slider
+  const freqSlider = document.getElementById('freq-slider') as HTMLInputElement
+  freqSlider.addEventListener('input', () => setFreq(parseFloat(freqSlider.value)))
+
+  // Atajos de banda
+  document.querySelectorAll<HTMLButtonElement>('[data-freq]').forEach(btn => {
+    btn.addEventListener('click', () => setFreq(parseFloat(btn.dataset.freq!)))
+  })
+
+  // Descargar SVG
+  document.getElementById('download-svg')!.addEventListener('click', () => {
+    const svgEl = document.querySelector('#svg-container svg')
+    if (!svgEl) return
+    const blob = new Blob([svgEl.outerHTML], { type: 'image/svg+xml' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `antena-${currentType}-${currentFreq}MHz.svg`
+    a.click()
+    URL.revokeObjectURL(url)
+  })
+
+  // Render inicial
+  setType('dipole')
+})
+</script>
